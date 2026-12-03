@@ -2867,7 +2867,8 @@ function SpecialsView({ wide }) {
         {cycle.length ? <>
           <h3 style={{ margin: "12px 0 0", fontFamily: serif, fontSize: 21, fontWeight: 600 }}>Results so far this cycle · average {mg(avg(cycle))}</h3>
           {table(cycle)}
-        </> : <p style={{ margin: 0, fontSize: 14, color: C.muted }}>No results yet this cycle. Each race gets added here, with its swing, once it is decided.</p>}
+        </> : <p style={{ margin: 0, fontSize: 14, color: C.muted }}>No Democrat-versus-Republican results yet this cycle. Each one gets added here, with its swing, once it is decided.</p>}
+        {(sp.noSwing || []).length > 0 && <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: C.body }}><b style={{ color: C.text }}>Also decided:</b> {sp.noSwing.map((x) => `${STATE_NAMES[x.state] || x.state} ${x.seat} (${x.winner}, ${x.share}, ${fmtDate(x.date)})`).join("; ")}. <span style={{ color: C.muted }}>{sp.noSwingNote}</span></p>}
       </section>
       <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         <SectionHead title="The 2025–26 House special elections" note={`Average swing ${mg(houseAvg)}`} size={wide ? 28 : 22} />
@@ -3174,7 +3175,7 @@ const POLLSTER_ALIASES = {
 // Ratings revised after the 2026 election (shown on this page and used in future cycles). The 2026 polling
 // averages keep the rating each poll carried at the time, so the record of the 2026 forecast doesn't change.
 const RATING_UPDATES = {
-  "Mitchell Research & Communications": { rating: 0.8, was: 0.6, note: "raised from 0.60 on Nov. 20, 2026: long track record, rated on par with EPIC-MRA by 538, and the closest final poll of 2026 (Michigan Senate)" },
+  "Mitchell Research & Communications": { rating: 0.8, was: 0.6, note: "raised from 0.60 on Nov. 20, 2026: long track record, rated on par with EPIC-MRA by 538, and tied for the closest final poll of 2026 (Michigan Senate, El-Sayed +7)" },
 };
 const POLLSTER_NOTES = {
   "Fox News": "Beacon (D) and Shaw (R) pair",
