@@ -2790,6 +2790,19 @@ function ScorecardView({ wide }) {
           ))}</tbody>
         </>)}
       </section>
+      {sc.night && (
+        <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <SectionHead title="Election night: how the needles did" size={wide ? 28 : 22} />
+          <p style={{ margin: 0, fontFamily: serif, fontSize: 17, lineHeight: 1.55, color: C.body, maxWidth: 900 }}>{`${sc.night.filter((x) => x.status === "Live needle").length} of the ${sc.night.length} races ran a live needle on election night, reading county results straight from the state. Most of the others were paused with a link to the AP's count, because their states' results couldn't be read automatically; Alaska and Mississippi had no election-night needle. Their county results were added by hand in the days after. Needlepoint called ${sc.night.filter((x) => /^Nov\. [34]/.test(x.called)).length} races by the morning after the election, and every call matched the certified winner.`}</p>
+          {wrap(<>
+            <thead><tr><th style={th}>Race</th>{wide && <th style={th}>On election night</th>}<th style={th}>We called it</th><th style={th}>Certified result</th></tr></thead>
+            <tbody>{sc.night.map((x) => (
+              <tr key={x.race}><td style={{ ...td, fontWeight: 600 }}>{x.race}</td>{wide && <td style={td}>{x.status}</td>}<td style={td}>{x.called}</td><td style={{ ...td, fontWeight: 600 }}>{x.winner} +{x.margin.toFixed(1)}</td></tr>
+            ))}</tbody>
+          </>)}
+          <p style={{ margin: 0, fontSize: 13, color: C.muted }}>Certified margins are the winner minus the runner-up, as a share of all votes (Maine's 2nd District: first round). Needlepoint didn't save where each needle sat during the night, so this table shows how each race was covered and when it was called rather than the needle's path.</p>
+        </section>
+      )}
       <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         <SectionHead title="Which pollsters got it right" size={wide ? 28 : 22} />
         <p style={{ margin: 0, fontFamily: serif, fontSize: 17, lineHeight: 1.55, color: C.body, maxWidth: 900 }}>{`Each pollster's final poll in every race we tracked from Oct. 4 on, ${sc.pollsSummary.polls} polls across ${sc.pollsSummary.races} races, compared with the result. The average poll was ${sc.pollsSummary.avgLeanR.toFixed(1)} points too Republican, and ${sc.pollsters.every((p) => p.lean < 0) ? "every pollster below" : `${sc.pollsters.filter((p) => p.lean < 0).length} of the ${sc.pollsters.length} pollsters below`} leaned that way. Pollsters with three or more races, best first.`}</p>

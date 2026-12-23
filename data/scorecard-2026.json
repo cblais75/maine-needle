@@ -277,5 +277,161 @@
   "races": 20,
   "avgMiss": 5.6,
   "avgLeanR": 5.0
- }
+ },
+ "night": [
+  {
+   "race": "Alaska Senate",
+   "status": "Forecast only (count added after)",
+   "called": "Nov. 14",
+   "winner": "Peltola",
+   "margin": 4.4
+  },
+  {
+   "race": "Georgia Senate",
+   "status": "Live needle",
+   "called": "Nov. 4, early morning",
+   "winner": "Ossoff",
+   "margin": 18.1
+  },
+  {
+   "race": "Georgia governor",
+   "status": "Live needle",
+   "called": "Nov. 3, about 10 p.m.",
+   "winner": "Bottoms",
+   "margin": 8.7
+  },
+  {
+   "race": "Iowa Senate",
+   "status": "Live needle",
+   "called": "Nov. 4, early morning",
+   "winner": "Turek",
+   "margin": 4.2
+  },
+  {
+   "race": "Iowa governor",
+   "status": "Live needle",
+   "called": "Nov. 4, early morning",
+   "winner": "Sand",
+   "margin": 11.1
+  },
+  {
+   "race": "Kansas Senate",
+   "status": "Live needle",
+   "called": "Nov. 4, early morning",
+   "winner": "Hamilton",
+   "margin": 5.4
+  },
+  {
+   "race": "Kansas governor",
+   "status": "Live needle",
+   "called": "Nov. 5",
+   "winner": "Holscher",
+   "margin": 1.0
+  },
+  {
+   "race": "Maine Senate",
+   "status": "Paused, with an AP link",
+   "called": "Nov. 4, early morning",
+   "winner": "Jackson",
+   "margin": 5.7
+  },
+  {
+   "race": "Maine governor",
+   "status": "Paused, with an AP link",
+   "called": "Nov. 4, early morning",
+   "winner": "Pingree",
+   "margin": 16.4
+  },
+  {
+   "race": "Maine House 1",
+   "status": "Paused, with an AP link",
+   "called": "Nov. 4, early morning",
+   "winner": "Pingree",
+   "margin": 31.9
+  },
+  {
+   "race": "Maine House 2",
+   "status": "Paused, with an AP link",
+   "called": "Nov. 5",
+   "winner": "LePage",
+   "margin": 1.6
+  },
+  {
+   "race": "Michigan Senate",
+   "status": "Paused, with an AP link",
+   "called": "Nov. 4, early morning",
+   "winner": "El-Sayed",
+   "margin": 7.1
+  },
+  {
+   "race": "Minnesota Senate",
+   "status": "Live needle",
+   "called": "Nov. 4, early morning",
+   "winner": "Flanagan",
+   "margin": 10.2
+  },
+  {
+   "race": "Mississippi Senate",
+   "status": "No needle (built from the count Nov. 5)",
+   "called": "Nov. 14",
+   "winner": "Colom",
+   "margin": 0.8
+  },
+  {
+   "race": "Nebraska Senate",
+   "status": "Paused (no county results that night)",
+   "called": "Nov. 4, early morning",
+   "winner": "Ricketts",
+   "margin": 5.7
+  },
+  {
+   "race": "New Hampshire Senate",
+   "status": "Paused, with an AP link",
+   "called": "Nov. 4, early morning",
+   "winner": "Pappas",
+   "margin": 13.8
+  },
+  {
+   "race": "North Carolina Senate",
+   "status": "Live needle",
+   "called": "Nov. 4, early morning",
+   "winner": "Cooper",
+   "margin": 19.7
+  },
+  {
+   "race": "Ohio Senate (special)",
+   "status": "Paused, with an AP link",
+   "called": "Nov. 4, early morning",
+   "winner": "Brown",
+   "margin": 5.3
+  },
+  {
+   "race": "Ohio governor",
+   "status": "Paused, with an AP link",
+   "called": "Nov. 4, early morning",
+   "winner": "Acton",
+   "margin": 8.4
+  },
+  {
+   "race": "South Carolina Senate",
+   "status": "Live needle",
+   "called": "Nov. 3, about 10 p.m.",
+   "winner": "Andrews",
+   "margin": 4.5
+  },
+  {
+   "race": "Texas Senate",
+   "status": "Live needle",
+   "called": "Nov. 4, early morning",
+   "winner": "Talarico",
+   "margin": 12.1
+  },
+  {
+   "race": "Texas governor",
+   "status": "Live needle",
+   "called": "Nov. 4, early morning",
+   "winner": "Hinojosa",
+   "margin": 7.2
+  }
+ ]
 }
