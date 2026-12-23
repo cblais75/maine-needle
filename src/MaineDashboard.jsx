@@ -1683,7 +1683,7 @@ function AlaskaDetail({ race, onBack, current, wide = true, onNav }) {
   const pc = (v, t) => `${(v / t * 100).toFixed(1)}%`;
   // Nov 20: the final count (AP, Nov. 17) put Peltola over 50% of first choices, so no ranked-choice rounds were needed.
   const outright = !!(a && isCalled(race) && a.fracIn >= 0.98 && Math.max(a.P, a.S) / a.T > 0.5);
-  const asOfTxt = `Nov. ${Number(String(akCount.asOf).slice(8, 10))}`;
+  const asOfTxt = `${["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."][Number(String(akCount.asOf).slice(5, 7)) - 1]} ${Number(String(akCount.asOf).slice(8, 10))}`;
   return (
     <div>
       <button onClick={onBack} style={{ display: "flex", alignItems: "center", gap: 4, background: "none", border: "none", color: C.muted, fontSize: 14, cursor: "pointer", padding: 0, marginBottom: 14 }}>
@@ -1695,9 +1695,9 @@ function AlaskaDetail({ race, onBack, current, wide = true, onNav }) {
           <h1 style={{ margin: 0, fontFamily: serif, fontWeight: 600, fontSize: wide ? 48 : 32, lineHeight: 1.05, letterSpacing: -0.8 }}>Peltola vs. Sullivan</h1>
           <p style={deckStyle(wide)}>{outright ? `Peltola won outright with ${pc(a.P, a.T)} of first-choice votes, ${fmtVotes(a.P - a.S)} more than Sullivan, with ${Math.round(a.fracIn * 100)}% of the expected vote counted. Because she cleared 50%, Alaska didn't need its ranked-choice rounds.` : a && isCalled(race) ? `Peltola leads Sullivan by ${fmtVotes(a.P - a.S)} first-choice votes with ${Math.round(a.fracIn * 100)}% of the expected vote counted. After the ranked-choice rounds, Needlepoint projects Peltola ahead by about ${(a.margin * 100).toFixed(1)} points.` : hasNeedle ? dekFor(race, d, current) : "Rated Lean Republican."}</p>
           <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: C.muted }}>{outright
-            ? `Final count: the AP's first-choice count by state house district, as of ${asOfTxt}. Needlepoint called the race for Peltola on Nov. 14; the AP called it on Nov. 17.`
+            ? `Certified count: the AP's first-choice count by state house district, as of ${asOfTxt}. Needlepoint called the race for Peltola on Nov. 14; the AP called it on Nov. 17.`
             : a
-            ? `This needle runs on the AP's first-choice count (${Math.round(a.fracIn * 100)}% of the expected vote, as of ${`Nov. ${Number(String(akCount.asOf).slice(8, 10))}`}) plus a projection of the ranked-choice rounds, which Alaska tabulates Nov. 18.${isCalled(race) ? ` Needlepoint called the race for ${race[EDITOR_CALLS[race.id]].short} on Nov. 14.` : " Not called."}`
+            ? `This needle runs on the AP's first-choice count (${Math.round(a.fracIn * 100)}% of the expected vote, as of ${asOfTxt}) plus a projection of the ranked-choice rounds, which Alaska tabulates Nov. 18.${isCalled(race) ? ` Needlepoint called the race for ${race[EDITOR_CALLS[race.id]].short} on Nov. 14.` : " Not called."}`
             : "This needle is a polling forecast. It won't move on election night, because Alaska's ranked-choice rounds are counted about two weeks later."}</p>
         </div>
         {hasNeedle && (
@@ -1722,7 +1722,7 @@ function AlaskaDetail({ race, onBack, current, wide = true, onNav }) {
                 </div>
               ))}
               <p style={{ margin: 0, fontFamily: serif, fontSize: 17, lineHeight: 1.55, color: C.body }}>{outright ? `Peltola won a majority of first choices, so the race ended there: no ranked-choice rounds. Before the count finished, Needlepoint's projection of the rounds had her ahead by about ${(a.margin * 100).toFixed(1)} points; she won the first-choice count by ${((a.P - a.S) / a.T * 100).toFixed(1)}.` : `Peltola leads by ${fmtVotes(a.P - a.S)} first-choice votes with about ${fmtVotes(Math.round((a.E - a.T) / 1000) * 1000)} still to count. ${a.P / a.T >= 0.5 ? "Peltola is over 50% of first choices, so she can win without ranked-choice rounds." : `No one has 50% of first choices yet (Peltola is at ${(a.P / a.T * 100).toFixed(1)}%), so ranked-choice rounds would decide it.`} The ballots already scanned show how voters ranked: Heikes voters lean to Sen. Sullivan, but many rank no one else, and Daniel J. Sullivan Jr.'s voters lean to Peltola. The rounds gain Sen. Sullivan only about ${(a.rcvGain * 100).toFixed(1)} points, and Peltola finishes ahead by about ${(a.margin * 100).toFixed(1)}.`}</p>
-              <p style={{ margin: 0, fontSize: 13, color: C.muted }}>Source: the AP's count by state house district (via the New York Times), as of {`Nov. ${Number(String(akCount.asOf).slice(8, 10))}`}.</p>
+              <p style={{ margin: 0, fontSize: 13, color: C.muted }}>Source: the AP's count by state house district, as of {asOfTxt}.</p>
             </div>
           )}
           {!a && sec("Won't be called on election night", "Alaska counts first-choice votes on the night, but if no candidate is above 50% the winner is decided by ranked-choice rounds the state does not tabulate until about two weeks later. So on the night you'll see the first-choice lead, not a final result.", true)}
