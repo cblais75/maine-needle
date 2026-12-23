@@ -709,7 +709,7 @@ function applyLive(race, rdata) {
   if (!hasData) return { ...race, liveOn: false };
   const units = race.type === "three" ? liveThree(race.units, rdata.counties, race.state) : liveTwoWay(race.units, rdata.counties, race.state);
   if (!units.some((u) => u.reported > 0)) return { ...race, liveOn: false };
-  return { ...race, units, liveOn: true };
+  return { ...race, units, liveOn: true, extra: rdata.extra || null };
 }
 function applyAllLive(races, results) {
   if (!results || !results.races) return races;
@@ -1790,6 +1790,8 @@ function finalCount(r) {
   if (!r || !isCalled(r) || r.type === "three" || !r.left || !r.units) return null;
   if (r.id === "ak_sen") return null; // Alaska's page shows its first-choice count and ranked-choice projection
   const t = voteTotals(r.units);
+  // Certified votes that aren't tied to a county (Maine's overseas absentee ballots) still count toward the final totals.
+  if (r.extra) { t.dem += r.extra.dem || 0; t.rep += r.extra.rep || 0; t.total = t.dem + t.rep; }
   if (t.total <= 0) return null;
   const w = r[EDITOR_CALLS[r.id]], l = w === r.right ? r.left : r.right;
   const wv = w === r.right ? t.dem : t.rep, lv = t.total - wv;
