@@ -39,15 +39,16 @@ function render({ path, title, desc, image, h1, body, og }) {
 }
 
 const DEFAULT_IMG = "/og-image.png?v=4";
+const ARCHIVE = "/2026"; // Dec 23: every 2026 page lives under /2026 (old addresses forward there via vercel.json)
 const pages = [];
 for (const r of RACES) {
   const head = headlineOf(r);
   const vs = `${r.w[0]} (${r.w[1]}) defeated ${r.l[0]} (${r.l[1]})${r.third ? ` and ${r.third[0]} (${r.third[1]})` : ""}`;
   const desc = `${vs}. ${byArea(r)} results and the final Needlepoint needle for ${STATES[r.state]}'s 2026 ${r.title} race.`;
   const page = { title: `${head}: 2026 results | Needlepoint`, desc, image: imageOf(r), h1: `${head}`, body: `${vs} in ${STATES[r.state]}'s 2026 ${r.title} race.` };
-  pages.push({ path: pathOf(r), ...page });
+  pages.push({ path: ARCHIVE + pathOf(r), ...page });
   // A state with one race opens straight to that race, so its state page gets the same card.
-  if (RACES.filter((x) => x.state === r.state).length === 1) pages.push({ path: `/${stateSlug(r.state)}`, ...page });
+  if (RACES.filter((x) => x.state === r.state).length === 1) pages.push({ path: `${ARCHIVE}/${stateSlug(r.state)}`, ...page });
 }
 // States with several races get a page listing every result.
 for (const code of Object.keys(STATES)) {
@@ -57,18 +58,20 @@ for (const code of Object.keys(STATES)) {
   const uniq = [...new Set(offices)];
   const what = uniq.length > 1 ? `${uniq.slice(0, -1).join(", ")} and ${uniq[uniq.length - 1]}` : uniq[0];
   const desc = `${list.map((x) => `${x.w[0]} wins the ${x.office}`).join(". ")}. County-by-county results and needles for every ${STATES[code]} race.`;
-  pages.push({ path: `/${stateSlug(code)}`, title: `${STATES[code]} 2026 election results: ${what} | Needlepoint`, desc, image: DEFAULT_IMG, h1: `${STATES[code]} 2026 election results`, body: desc.replace(/ County-by-county.*/, "") });
+  pages.push({ path: `${ARCHIVE}/${stateSlug(code)}`, title: `${STATES[code]} 2026 election results: ${what} | Needlepoint`, desc, image: DEFAULT_IMG, h1: `${STATES[code]} 2026 election results`, body: desc.replace(/ County-by-county.*/, "") });
 }
 const VIEWS = [
-  ["/senate-control", "Senate control", "Who controls the Senate after the 2026 midterms, race by race."],
-  ["/briefing", "Briefing", "Analysis and race notes from Needlepoint's 2026 election coverage."],
-  ["/polls", "Polling averages", "Polling averages for every 2026 Senate, governor and House race Needlepoint tracked."],
-  ["/pollster-ratings", "Pollster ratings", "Needlepoint's quality ratings for the pollsters behind 2026 Senate and governor polls."],
+  ["/2026", "2026 election results", "Certified results, needles and county maps for all 22 Senate, governor and House races Needlepoint covered in 2026."],
+  ["/2026/senate-control", "2026 Senate control", "Who controls the Senate after the 2026 midterms, race by race."],
+  ["/2026/polls", "2026 polling averages", "Polling averages for every 2026 Senate, governor and House race Needlepoint tracked."],
+  ["/2026/scorecard", "2026 forecast and pollster scorecard", "How Needlepoint's forecast did in 2026, and which pollsters came closest to the certified results."],
+  ["/2026/vote", "How to vote (2026)", "Where to find official voting information for the states Needlepoint covered in 2026."],
+  ["/2028", "The 2028 presidential race", "Profiles of the likely 2028 presidential candidates in both parties, ordered by their standing in the polls."],
+  ["/briefing", "Briefing", "Analysis and race notes from Needlepoint."],
+  ["/pollster-ratings", "Pollster ratings", "Needlepoint's quality ratings for the pollsters behind Senate and governor polls."],
   ["/how-it-works", "How the needles work", "How Needlepoint's election-night needles turn county results into a chance of winning."],
-  ["/2026-scorecard", "2026 forecast and pollster scorecard", "How Needlepoint's forecast did in 2026, and which pollsters came closest to the results."],
   ["/custom-dashboards", "Custom race dashboards", "Custom election-night dashboards like Needlepoint's, built for campaigns and organizations."],
   ["/special-elections", "Special elections tracker", "Every special election compared with the 2024 presidential vote in the same district, from 2025 through the 2027–28 cycle."],
-  ["/vote", "How to vote", "Where to find official voting information for the states Needlepoint covers."],
 ];
 for (const [path, name, desc] of VIEWS) pages.push({ path, title: `${name} | Needlepoint`, og: `Needlepoint: ${name}`, desc, image: DEFAULT_IMG, h1: name, body: desc });
 

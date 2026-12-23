@@ -622,7 +622,7 @@ const EDITOR_CALLS = {
 const isCalled = (r) => !!(r && EDITOR_CALLS[r.id]);
 const CalledNote = () => (
   <p style={{ margin: 0, padding: "10px 12px", fontSize: 14, lineHeight: 1.55, color: C.body, background: C.panel2, border: `1px solid ${C.line}` }}>
-    <b style={{ color: C.text }}>This race has been called, so updating is finished.</b> The numbers shown are the last count we loaded. They may differ slightly from the final certified results, which we'll add once states certify.
+    <b style={{ color: C.text }}>This race is over.</b> The numbers shown are the state's certified results.
   </p>
 );
 function computeRace(race) {
@@ -696,8 +696,9 @@ function liveTwoWay(units, counties, state) {
   });
 }
 // Sum raw votes across a race's units for the live scoreboard.
-function voteTotals(units) {
-  let dem = 0, rep = 0;
+function voteTotals(units, extra) {
+  // extra: certified votes not tied to a county (Maine's overseas absentee ballots).
+  let dem = (extra && extra.dem) || 0, rep = (extra && extra.rep) || 0;
   for (const u of units) { dem += u.vDem || 0; rep += u.vRep || 0; }
   return { dem, rep, total: dem + rep };
 }
@@ -742,17 +743,33 @@ const slugify = (x) => String(x).toLowerCase().replace(/[^a-z0-9]+/g, "-").repla
 const stateSlug = (code) => slugify((STATES.find((x) => x.code === code) || { label: code }).label);
 const raceSlug = (r) => (r.title.startsWith("U.S. Senate") ? "senate" : r.title === "Governor" ? "governor"
   : r.title.startsWith("U.S. House") ? `house-district-${(r.title.match(/\d+/) || ["1"])[0]}` : slugify(r.title));
-const VIEW_PATHS = { control: "senate-control", briefing: "briefing", polls: "polls", ratings: "pollster-ratings", method: "how-it-works", scorecard: "2026-scorecard", specials: "special-elections", work: "custom-dashboards", vote: "vote" };
+// Dec 23 rehaul: the 2026 coverage lives under /2026 (front page, race and state pages, Senate control, polls,
+// scorecard, vote). The site's own front page (/) covers 2027 races; /2028 covers the presidential race.
+// Old addresses (/maine/senate, /polls, /2026-scorecard, ...) still open the right archive page, and
+// vercel.json forwards them to their /2026 address. Embeds keep their /embed/<state>/<race> address.
+const ARCHIVE = "/2026";
+const VIEW_PATHS = { pres: "2028", briefing: "briefing", ratings: "pollster-ratings", method: "how-it-works", specials: "special-elections", work: "custom-dashboards" };
+const ARCHIVE_PATHS = { dashboard: "", control: "senate-control", polls: "polls", scorecard: "scorecard", vote: "vote" };
+const LEGACY_PATHS = { "senate-control": "control", polls: "polls", "2026-scorecard": "scorecard", vote: "vote" };
+const isArchiveView = (view) => view in ARCHIVE_PATHS || STATES.some((x) => x.code === view);
 const racePath = (r) => `/${stateSlug(r.state)}/${raceSlug(r)}`;
 function pathFor(view, sel, races) {
   const r = sel && races.find((x) => x.id === sel);
-  if (r) return racePath(r);
-  if (STATES.some((x) => x.code === view)) return `/${stateSlug(view)}`;
+  if (r) return ARCHIVE + racePath(r);
+  if (STATES.some((x) => x.code === view)) return `${ARCHIVE}/${stateSlug(view)}`;
+  if (view in ARCHIVE_PATHS) return ARCHIVE + (ARCHIVE_PATHS[view] ? `/${ARCHIVE_PATHS[view]}` : "");
   return VIEW_PATHS[view] ? `/${VIEW_PATHS[view]}` : "/";
 }
 function routeFromPath(path, races) {
-  const parts = String(path || "/").toLowerCase().split("/").filter(Boolean);
-  if (!parts.length) return { view: "dashboard", sel: null };
+  let parts = String(path || "/").toLowerCase().split("/").filter(Boolean);
+  if (!parts.length) return { view: "home", sel: null };
+  const inArchive = parts[0] === "2026";
+  if (inArchive) {
+    parts = parts.slice(1);
+    if (!parts.length) return { view: "dashboard", sel: null };
+    const av = Object.keys(ARCHIVE_PATHS).find((k) => ARCHIVE_PATHS[k] && ARCHIVE_PATHS[k] === parts[0]);
+    if (av && parts.length === 1) return { view: av, sel: null };
+  } else if (LEGACY_PATHS[parts[0]] && parts.length === 1) return { view: LEGACY_PATHS[parts[0]], sel: null };
   const st = STATES.find((x) => stateSlug(x.code) === parts[0]);
   if (st) {
     const inState = races.filter((r) => r.state === st.code);
@@ -760,6 +777,7 @@ function routeFromPath(path, races) {
     if (parts[1] && !r) return null;
     return { view: st.code, sel: r ? r.id : null };
   }
+  if (inArchive) return null;
   const v = Object.keys(VIEW_PATHS).find((k) => VIEW_PATHS[k] === parts[0]);
   return v && parts.length === 1 ? { view: v, sel: null } : null;
 }
@@ -857,11 +875,12 @@ export default function MaineDashboard() {
   const [races, setRaces] = useState(() => buildAll(DEFAULT_MARGIN, DEFAULT_B, DEFAULT_GM, DEFAULT_DECAY, DEFAULT_CD1_MARGIN, DEFAULT_CD2_MARGIN));
   racesRef.current = races; // the ?night preview simulates from the current needles' county units
   const startRoute = useRef(null);
-  if (startRoute.current === null) startRoute.current = (typeof window !== "undefined" && routeFromPath(EMBED_PATH ?? window.location.pathname, races)) || { view: "dashboard", sel: null };
+  if (startRoute.current === null) startRoute.current = (typeof window !== "undefined" && routeFromPath(EMBED_PATH ?? window.location.pathname, races)) || { view: "home", sel: null };
   const [sel, setSel] = useState(startRoute.current.sel);
   const wide = useWide(1000);
   const [navOpen, setNavOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const [deskMore, setDeskMore] = useState(false);
   const [boardView, setBoardView] = useState("cards"); // "cards" | "needles"
   const [running, setRunning] = useState(false);
   const [wire, setWire] = useState([]);
@@ -880,7 +899,7 @@ export default function MaineDashboard() {
     firstPath.current = false;
   }, [view, sel]);
   useEffect(() => {
-    const onPop = () => { const r = routeFromPath(window.location.pathname, racesRef.current) || { view: "dashboard", sel: null }; setView(r.view); setSel(r.sel); };
+    const onPop = () => { const r = routeFromPath(window.location.pathname, racesRef.current) || { view: "home", sel: null }; setView(r.view); setSel(r.sel); };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
@@ -1075,22 +1094,25 @@ export default function MaineDashboard() {
   const anyPaused = night && races.some((r) => isPaused(r, night));
   const pausedNow = anyPaused ? pausedNames(races, night) : "";
   const pausedVerb = pausedNow.includes(" and ") ? "are" : "is";
-  const NAV_ITEMS = [["dashboard", "Races"], ["control", "Senate control"], ["briefing", "Briefing"], ["polls", "Polls"], ["ratings", "Pollster ratings"], ["method", "How it works"], ["scorecard", "2026 scorecard"], ["specials", "Special elections"], ["vote", "Vote"], ["work", "Custom dashboards"]];
-  const go = (k) => { setNavOpen(false); setMoreOpen(false); setView(k); setSel(null); };
+  const NAV_ITEMS = [["home", "Home"], ["pres", "2028"], ["briefing", "Briefing"]];
+  const MORE_ITEMS = [["specials", "Special elections"], ["ratings", "Pollster ratings"], ["method", "How it works"], ["work", "Custom dashboards"], ["dashboard", "2026 archive"]];
+  const ARCHIVE_ITEMS = [["dashboard", "Races"], ["control", "Senate control"], ["polls", "Polls"], ["scorecard", "Scorecard"], ["vote", "Vote"]];
+  const inArchive = isArchiveView(view) || !!sel;
+  const go = (k) => { setNavOpen(false); setMoreOpen(false); setDeskMore(false); setView(k); setSel(null); };
   // Search tune-up (Nov 6): a descriptive browser/tab title for each view and race.
   useEffect(() => {
     const r = sel && races.find((x) => x.id === sel);
     const st = STATES.find((x) => x.code === view);
-    const names = { control: "Senate control", briefing: "Briefing", polls: "Polling averages", ratings: "Pollster ratings", method: "How the needles work", scorecard: "2026 forecast & pollster scorecard", specials: "Special elections tracker", work: "Custom race dashboards", vote: "How to vote", wire: "Live wire" };
+    const names = { home: "2027 elections", pres: "2028 presidential race", dashboard: "2026 election results", control: "Senate control", briefing: "Briefing", polls: "Polling averages", ratings: "Pollster ratings", method: "How the needles work", scorecard: "2026 forecast & pollster scorecard", specials: "Special elections tracker", work: "Custom race dashboards", vote: "How to vote", wire: "Live wire" };
     const t = r ? `${stateLabel(r.state)} ${r.title}: ${r.sub || ""} ${isCalled(r) ? "2026 results" : "live needle"}` : st ? `${st.label} 2026 election results` : names[view];
-    document.title = t ? `${t} | Needlepoint` : "Needlepoint | 2026 Election Results, Needles & Pollster Ratings";
+    document.title = t ? `${t} | Needlepoint` : "Needlepoint | Elections, Needles & Pollster Ratings";
     const url = `https://needlepoint.news${pathFor(view, sel, races)}`;
     const can = document.querySelector('link[rel="canonical"]'); if (can) can.setAttribute("href", url);
     const og = document.querySelector('meta[property="og:url"]'); if (og) og.setAttribute("content", url);
   }, [view, sel, races]);
   const today = new Date();
   const settled = settledAll(races);
-  const edition = settled ? "2026 results" : anyLive || night ? "Election night edition" : "Forecast edition";
+  const edition = inArchive ? "2026 archive" : "2027 elections";
   const longDate = today.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
   const shortDate = today.toLocaleDateString("en-US", { month: "short", day: "numeric" });
   const onState = STATES.some((st) => st.code === view);
@@ -1102,12 +1124,12 @@ export default function MaineDashboard() {
   ) : null;
   const statusLine = (<>{simBanner}
     <p style={{ margin: 0, padding: "10px 0", borderBottom: `1px solid ${C.line}`, fontSize: wide ? 14 : 12.5, lineHeight: 1.45, textAlign: "center", color: settled ? C.body : anyLive || night ? RED : C.muted, fontWeight: anyLive || night ? 600 : 400 }}>
-      {results && results.simulated ? "Simulated · These needles are running on practice numbers, not real votes." : anyLive && races.some((r) => isCalled(r)) ? (races.some((r) => r.liveOn && !isCalled(r)) ? `Live · Still counting: ${races.filter((r) => r.liveOn && !isCalled(r)).map((r) => stateLabel(r.state)).join(" and ")}. Every other race has been called.` : "Every race has been called. Final certified results will be added as states certify.") : anyLive ? "Live · The needles are running on official results as they come in." : night ? "Election night · Each needle goes live as its state posts its first official results." : "Pre-election forecast based on polling averages. The needles start moving on real votes at 7 p.m. ET on Nov. 3."}
+      {results && results.simulated ? "Simulated · These needles are running on practice numbers, not real votes." : anyLive && races.some((r) => isCalled(r)) ? (races.some((r) => r.liveOn && !isCalled(r)) ? `Live · Still counting: ${races.filter((r) => r.liveOn && !isCalled(r)).map((r) => stateLabel(r.state)).join(" and ")}. Every other race has been called.` : "Every race is called and certified. These are the final results.") : anyLive ? "Live · The needles are running on official results as they come in." : night ? "Election night · Each needle goes live as its state posts its first official results." : "Pre-election forecast based on polling averages. The needles start moving on real votes at 7 p.m. ET on Nov. 3."}
       {anyPaused ? ` ${pausedNow} ${pausedVerb} paused until official results are posted.` : ""}
     </p></>
   );
   const titleBtn = (size) => (
-    <button onClick={() => go("dashboard")} aria-label="Needlepoint, home"
+    <button onClick={() => go("home")} aria-label="Needlepoint, home"
       style={{ background: "none", border: "none", padding: 0, margin: 0, cursor: "pointer", color: C.text, fontFamily: serif, fontWeight: 700, fontSize: size, letterSpacing: size > 40 ? -1.5 : -0.8, lineHeight: 1 }}>
       Needlepoint
     </button>
@@ -1117,23 +1139,23 @@ export default function MaineDashboard() {
     <header style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, paddingBottom: 12, borderBottom: `3px double ${C.text}` }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", fontSize: 13, color: C.muted }}>
         <span>{edition} · {longDate}</span>
-        <span style={{ display: "flex", alignItems: "center", gap: 18 }}><span>{settled ? "Final results, awaiting certification" : night ? "Results refresh automatically" : "Election night: Tuesday, Nov. 3"}</span><SupportSmall /></span>
+        <span style={{ display: "flex", alignItems: "center", gap: 18 }}>{inArchive && <span>Certified 2026 results</span>}<SupportSmall /></span>
       </div>
       {titleBtn(64)}
-      <nav aria-label="Sections" style={{ position: "relative", display: "flex", alignItems: "center", gap: 26 }}>
+      <nav aria-label="Sections" style={{ position: "relative", display: "flex", alignItems: "center", gap: 30 }}>
         {NAV_ITEMS.map(([k, label]) => (
           <button key={k} onClick={() => go(k)} style={navLink(view === k && sel === null)}>{label}</button>
         ))}
-        <button onClick={() => setNavOpen((o) => !o)} aria-expanded={navOpen} style={navLink(onState)}>
-          {onState ? STATES.find((st) => st.code === view).label : "States"} {navOpen ? "▴" : "▾"}
+        <button onClick={() => setDeskMore((o) => !o)} aria-expanded={deskMore} style={navLink(inArchive || MORE_ITEMS.some(([k]) => k === view))}>
+          More {deskMore ? "▴" : "▾"}
         </button>
-        {navOpen && (
-          <div style={{ position: "absolute", top: "calc(100% + 8px)", right: 0, zIndex: 40, minWidth: 210, background: C.panel, border: `1px solid ${C.text}`, padding: 6, boxShadow: "0 8px 24px rgba(27,26,23,0.16)" }}>
-            {sortedStates.map((st) => (
-              <button key={st.code} onClick={() => openState(st.code)}
+        {deskMore && (
+          <div style={{ position: "absolute", top: "calc(100% + 8px)", right: 0, zIndex: 40, minWidth: 220, background: C.panel, border: `1px solid ${C.text}`, padding: 6, boxShadow: "0 8px 24px rgba(27,26,23,0.16)" }}>
+            {MORE_ITEMS.map(([k, label]) => (
+              <button key={k} onClick={() => go(k)}
                 style={{ display: "block", width: "100%", textAlign: "left", padding: "9px 12px", fontSize: 15, cursor: "pointer", border: "none",
-                  background: view === st.code ? C.panel2 : "transparent", color: C.text, fontWeight: view === st.code ? 700 : 500 }}>
-                {st.label}
+                  background: view === k ? C.panel2 : "transparent", color: C.text, fontWeight: view === k ? 700 : 500 }}>
+                {label}
               </button>
             ))}
           </div>
@@ -1148,19 +1170,42 @@ export default function MaineDashboard() {
       <SupportSmall />
     </header>
   );
+  // The 2026 archive's own small menu, shown only on archive pages.
+  const archiveNav = inArchive && (
+    <nav aria-label="2026 archive" style={{ position: "relative", display: "flex", alignItems: "center", gap: wide ? 22 : 14, flexWrap: "wrap", padding: "10px 0", borderBottom: `1px solid ${C.line}`, fontSize: wide ? 15 : 14 }}>
+      <span style={{ fontWeight: 700, color: C.muted, textTransform: "uppercase", letterSpacing: 1, fontSize: 12 }}>2026 archive</span>
+      {ARCHIVE_ITEMS.map(([k, label]) => (
+        <button key={k} onClick={() => go(k)} style={{ ...navLink(view === k && sel === null), fontSize: wide ? 15 : 14 }}>{label}</button>
+      ))}
+      <button onClick={() => setNavOpen((o) => !o)} aria-expanded={navOpen} style={{ ...navLink(onState), fontSize: wide ? 15 : 14 }}>
+        {onState ? STATES.find((st) => st.code === view).label : "States"} {navOpen ? "▴" : "▾"}
+      </button>
+      {navOpen && (
+        <div style={{ position: "absolute", top: "100%", left: 0, zIndex: 40, minWidth: 210, maxHeight: "60vh", overflowY: "auto", background: C.panel, border: `1px solid ${C.text}`, padding: 6, boxShadow: "0 8px 24px rgba(27,26,23,0.16)" }}>
+          {sortedStates.map((st) => (
+            <button key={st.code} onClick={() => { setNavOpen(false); openState(st.code); }}
+              style={{ display: "block", width: "100%", textAlign: "left", padding: "9px 12px", fontSize: 15, cursor: "pointer", border: "none",
+                background: view === st.code ? C.panel2 : "transparent", color: C.text, fontWeight: view === st.code ? 700 : 500 }}>
+              {st.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </nav>
+  );
   const TabIcon = ({ d }) => (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {d.map((x, i) => <path key={i} d={x} />)}
     </svg>
   );
-  const moreKeys = ["polls", "ratings", "method", "scorecard", "specials", "work", "vote"];
+  const moreKeys = ["specials", "ratings", "method", "work"];
   const tabs = [
-    ["dashboard", "Races", ["M4 18a8 8 0 0 1 16 0", "M12 18l4-6"]],
-    ["control", "Senate", ["M3 20h18", "M5 20V10l7-5 7 5v10", "M9 20v-6h6v6"]],
+    ["home", "Home", ["M3 11l9-7 9 7", "M5 10v10h14V10"]],
+    ["pres", "2028", ["M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"]],
     ["briefing", "Briefing", ["M5 4h11l3 3v13H5z", "M8 10h8M8 14h8M8 18h5"]],
     ["more", "More", ["M5 12h.01", "M12 12h.01", "M19 12h.01"]],
   ];
-  const tabOn = (k) => k === "more" ? (moreOpen || moreKeys.includes(view) || onState) : (!moreOpen && view === k);
+  const tabOn = (k) => k === "more" ? (moreOpen || moreKeys.includes(view) || inArchive) : (!moreOpen && view === k);
   const tabBar = (
     <nav aria-label="Sections" style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 50, background: C.ink, borderTop: `1px solid ${C.text}`, display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", paddingBottom: "env(safe-area-inset-bottom)" }}>
       {tabs.map(([k, label, d]) => (
@@ -1175,12 +1220,8 @@ export default function MaineDashboard() {
   const moreItem = (on) => ({ display: "block", width: "100%", textAlign: "left", minHeight: 44, padding: "10px 14px", fontSize: 16, cursor: "pointer", border: "none", borderBottom: `1px solid ${C.line}`, background: on ? C.panel2 : "transparent", color: C.text, fontWeight: on ? 700 : 500 });
   const moreSheet = moreOpen && (
     <div style={{ position: "fixed", left: 0, right: 0, bottom: "calc(61px + env(safe-area-inset-bottom))", zIndex: 49, maxHeight: "70vh", overflowY: "auto", background: C.panel, borderTop: `1px solid ${C.text}`, boxShadow: "0 -8px 24px rgba(27,26,23,0.14)" }}>
-      {[["polls", "Polls"], ["ratings", "Pollster ratings"], ["method", "How it works"], ["scorecard", "2026 scorecard"], ["specials", "Special elections"], ["work", "Custom dashboards"], ["vote", "Vote"]].map(([k, label]) => (
-        <button key={k} onClick={() => go(k)} style={moreItem(view === k)}>{label}</button>
-      ))}
-      <div style={{ padding: "12px 14px 6px", fontFamily: serif, fontSize: 18, fontWeight: 600 }}>States</div>
-      {sortedStates.map((st) => (
-        <button key={st.code} onClick={() => { setMoreOpen(false); openState(st.code); }} style={moreItem(view === st.code)}>{st.label}</button>
+      {MORE_ITEMS.map(([k, label]) => (
+        <button key={k} onClick={() => go(k)} style={moreItem(view === k && sel === null)}>{label}</button>
       ))}
     </div>
   );
@@ -1206,6 +1247,9 @@ export default function MaineDashboard() {
                 {night && races.some((r) => r.state === view && isPaused(r, night)) && <div style={{ marginTop: 18 }}><PauseNote state={view} /></div>}
               </div>
             )}
+            {view === "home" && <HomeView wide={wide} go={go} briefing={briefing} />}
+            {view === "home" && <SignupBand wide={wide} />}
+            {view === "pres" && <PresView wide={wide} />}
             {view === "polls" && <PollsView current={current} loaded={currentLoaded} wide={wide} />}
             {view === "control" && <SenateControlView races={races} wide={wide} onPick={setSel} night={night} />}
             {view === "briefing" && <BriefingView posts={briefing} wide={wide} />}
@@ -1247,7 +1291,7 @@ export default function MaineDashboard() {
         <style>{GLOBAL_CSS}</style>
         <div style={{ maxWidth: 520, margin: "0 auto" }}>
           {mobileMasthead}
-          {statusLine}
+          {inArchive && <>{archiveNav}{statusLine}</>}
           <div style={{ paddingTop: 18 }}>{sel !== null ? detailBlock : tabBody}</div>
           <SupportBlock compact />
         </div>
@@ -1264,7 +1308,7 @@ export default function MaineDashboard() {
       <style>{GLOBAL_CSS}</style>
       <div style={{ maxWidth: showRail ? 1360 : 1180, margin: "0 auto", padding: "26px 48px 56px" }}>
         {desktopMasthead}
-        {statusLine}
+        {inArchive && <>{archiveNav}{statusLine}</>}
         <div style={{ display: "grid", gridTemplateColumns: showRail ? "minmax(0,1fr) 320px" : "minmax(0,1fr)", gap: 40, paddingTop: 28 }}>
           <main style={{ minWidth: 0 }}>{sel !== null ? detailBlock : tabBody}</main>
         </div>
@@ -1298,7 +1342,7 @@ function TiltBar({ race }) {
 // Live vote scoreboard: raw counts + percentages for each candidate. Renders only
 // once real votes are in (m.fracIn > 0); before that there is nothing to show.
 function Scoreboard({ race, compact }) {
-  const t = voteTotals(race.units);
+  const t = voteTotals(race.units, race.extra);
   if (t.total <= 0) return null;
   const dPct = pctOf(t.dem, t.total), rPct = pctOf(t.rep, t.total);
   const dLead = t.dem >= t.rep;
@@ -1800,9 +1844,7 @@ function tintOf(hex, t = 0.68) {
 function finalCount(r) {
   if (!r || !isCalled(r) || r.type === "three" || !r.left || !r.units) return null;
   if (r.id === "ak_sen") return null; // Alaska's page shows its first-choice count and ranked-choice projection
-  const t = voteTotals(r.units);
-  // Certified votes that aren't tied to a county (Maine's overseas absentee ballots) still count toward the final totals.
-  if (r.extra) { t.dem += r.extra.dem || 0; t.rep += r.extra.rep || 0; t.total = t.dem + t.rep; }
+  const t = voteTotals(r.units, r.extra);
   if (t.total <= 0) return null;
   const w = r[EDITOR_CALLS[r.id]], l = w === r.right ? r.left : r.right;
   const wv = w === r.right ? t.dem : t.rep, lv = t.total - wv;
@@ -2040,7 +2082,7 @@ function LeadStory({ r, current, wide, onPick }) {
   if (d.kind !== "two") return null;
   const L = r.left, R = r.right;
   const leftPct0 = d.favSide === "left" ? d.pct : 100 - d.pct;
-  const t = voteTotals(r.units);
+  const t = voteTotals(r.units, r.extra);
   const fc = finalCount(r);
   const leftPct = fc ? (fc.rsh * 100).toFixed(1) : leftPct0;
   const rightPct = fc ? (fc.dsh * 100).toFixed(1) : 100 - leftPct0;
@@ -2280,7 +2322,7 @@ function FrontPage({ races, current, briefing, wide, onPick, go, night }) {
         <section style={{ paddingTop: 34 }}>
           <SectionHead title="Called races" note={wide ? "Updating finished · tap a race for its page" : null} size={wide ? 28 : 22} />
           <RaceTable races={called} onPick={onPick} wide={wide} night={night} grouped />
-          <p style={{ margin: 0, paddingTop: 12, fontSize: 13, color: C.muted, lineHeight: 1.5 }}>Each of these races has been called, so its needle has stopped updating. Final certified numbers will be added once states certify.</p>
+          <p style={{ margin: 0, paddingTop: 12, fontSize: 13, color: C.muted, lineHeight: 1.5 }}>Each of these races has been called, and the numbers shown are the certified results.</p>
         </section>
       )}
       {night && <PausedList races={paused} onPick={onPick} wide={wide} />}
@@ -2369,7 +2411,7 @@ function RacePage({ race, onBack, current, briefing, wide, onNav, night }) {
   const paused = isPaused(race, night);
   const L = race.left, R = race.right;
   const leftPct = d.favSide === "left" ? d.pct : 100 - d.pct;
-  const t = voteTotals(race.units);
+  const t = voteTotals(race.units, race.extra);
   const fc = finalCount(race);
   const party = (c) => (c.color === RED ? "R" : c.color === TEAL ? "I" : "D");
   const side = (cand, pct, votes, align) => (
@@ -2822,6 +2864,53 @@ function ScorecardView({ wide }) {
 // ---- Special elections tracker (Nov 14) ----
 // Each special election next to how the same district voted for president in 2024. Data: data/specials.json,
 // updated by hand as results come in ("results" holds the 2027-28 cycle; "house" the 2025-26 House specials).
+// ---- Front page from Dec 23, 2026: the races coming up next (2027). Placeholder until the 2027 race guide is built. ----
+function HomeView({ wide, go, briefing }) {
+  const posts = (briefing || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 3);
+  const card = { display: "flex", flexDirection: "column", gap: 8, padding: wide ? "18px 20px" : "14px 14px", border: `1px solid ${C.line}`, background: C.panel, textAlign: "left", cursor: "pointer", color: C.text, font: "inherit" };
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 30 }}>
+      <section style={{ display: "flex", flexDirection: "column", gap: 12, paddingBottom: 20, borderBottom: `2px solid ${C.text}` }}>
+        <h1 style={{ margin: 0, fontFamily: serif, fontWeight: 600, fontSize: wide ? 46 : 32, letterSpacing: -0.8 }}>2027 elections</h1>
+        <p style={{ ...deckStyle(wide), maxWidth: 900 }}>Needlepoint's guide to the races on the ballot in 2027 is on the way. Until then, here are the special elections coming up and the latest from the Briefing.</p>
+      </section>
+      <section style={{ display: "grid", gridTemplateColumns: wide ? "1fr 1fr" : "1fr", gap: 14 }}>
+        <button onClick={() => go("dashboard")} style={card}>
+          <span style={kicker()}>2026 archive</span>
+          <span style={{ fontFamily: serif, fontSize: 24, fontWeight: 600 }}>2026 results: all 22 races, certified</span>
+          <span style={{ fontSize: 15, color: C.body, lineHeight: 1.5 }}>Every needle, county map and result from the 2026 midterms, plus Senate control, the polls and the scorecard.</span>
+        </button>
+        <button onClick={() => go("pres")} style={card}>
+          <span style={kicker()}>2028</span>
+          <span style={{ fontFamily: serif, fontSize: 24, fontWeight: 600 }}>The 2028 presidential race</span>
+          <span style={{ fontSize: 15, color: C.body, lineHeight: 1.5 }}>Who's running, who's out, and the polls once they matter. Coming soon.</span>
+        </button>
+      </section>
+      {posts.length > 0 && (
+        <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <SectionHead title="Latest from the Briefing" size={wide ? 28 : 22} />
+          {posts.map((p) => (
+            <button key={p.title} onClick={() => go("briefing")} style={{ ...card, background: "transparent", border: "none", borderBottom: `1px solid ${C.line}`, padding: "10px 0" }}>
+              <span style={{ fontSize: 13, color: C.muted }}>{fmtDate(p.date)}</span>
+              <span style={{ fontFamily: serif, fontSize: 21, fontWeight: 600 }}>{p.title}</span>
+            </button>
+          ))}
+        </section>
+      )}
+      <SpecialsView wide={wide} />
+    </div>
+  );
+}
+// ---- 2028 presidential race (Dec 23, 2026). Placeholder until the candidate profiles are in. ----
+function PresView({ wide }) {
+  return (
+    <section style={{ display: "flex", flexDirection: "column", gap: 12, paddingBottom: 20, borderBottom: `2px solid ${C.text}` }}>
+      <h1 style={{ margin: 0, fontFamily: serif, fontWeight: 600, fontSize: wide ? 46 : 32, letterSpacing: -0.8 }}>The 2028 presidential race</h1>
+      <p style={{ ...deckStyle(wide), maxWidth: 900 }}>Profiles of the likely candidates in both parties, ordered by their standing in the polls, with news as it happens. Coming soon.</p>
+    </section>
+  );
+}
+
 function SpecialsView({ wide }) {
   const sp = specials;
   const STATE_NAMES = { MS: "Mississippi", LA: "Louisiana", AR: "Arkansas", FL: "Florida", VA: "Virginia", AZ: "Arizona", TN: "Tennessee", GA: "Georgia", NJ: "New Jersey", CA: "California", TX: "Texas" };
@@ -3081,9 +3170,7 @@ function embedRead(r) {
         : `First-choice votes. After the ranked-choice rounds, Needlepoint projects ${a.margin >= 0 ? r.right.short : r.left.short} +${Math.abs(a.margin * 100).toFixed(1)}.` };
   }
   // Shares are of the two candidates' combined vote, the same way the race page counts it.
-  let dem = 0, rep = 0;
-  for (const u of r.units) { dem += u.vDem || 0; rep += u.vRep || 0; }
-  const tot = dem + rep;
+  const { dem, rep, total: tot } = voteTotals(r.units, r.extra);
   const rows = [{ name: r.right.short, party: party(r.right), color: r.right.color, share: tot ? dem / tot : null, votes: tot ? dem : null, won: winner === r.right },
     { name: r.left.short, party: party(r.left), color: r.left.color, share: tot ? rep / tot : null, votes: tot ? rep : null, won: winner === r.left }]
     .sort((x, y) => (y.votes || 0) - (x.votes || 0));
@@ -3093,7 +3180,7 @@ function embedRead(r) {
 function EmbedCard({ race }) {
   // Keep search engines on the full race page rather than this small copy.
   useEffect(() => { const m = document.querySelector('meta[name="robots"]'); if (m) m.setAttribute("content", "noindex, follow"); }, []);
-  const link = race ? `${SITE_URL}${racePath(race)}` : SITE_URL;
+  const link = race ? `${SITE_URL}${ARCHIVE}${racePath(race)}` : SITE_URL;
   const shell = (children) => (
     <div style={{ boxSizing: "border-box", minHeight: "100vh", background: C.panel, color: C.text, fontFamily: sans, boxShadow: `inset 0 0 0 1px ${C.line}`, padding: "14px 16px 12px", display: "flex", flexDirection: "column" }}>
       <style>{GLOBAL_CSS}</style>

@@ -3,6 +3,38 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
+  "redirects": [
+    {
+      "source": "/:state(alaska|georgia|iowa|kansas|maine|michigan|minnesota|mississippi|nebraska|new-hampshire|north-carolina|ohio|south-carolina|texas)",
+      "destination": "/2026/:state",
+      "permanent": true
+    },
+    {
+      "source": "/:state(alaska|georgia|iowa|kansas|maine|michigan|minnesota|mississippi|nebraska|new-hampshire|north-carolina|ohio|south-carolina|texas)/:race",
+      "destination": "/2026/:state/:race",
+      "permanent": true
+    },
+    {
+      "source": "/senate-control",
+      "destination": "/2026/senate-control",
+      "permanent": true
+    },
+    {
+      "source": "/polls",
+      "destination": "/2026/polls",
+      "permanent": true
+    },
+    {
+      "source": "/2026-scorecard",
+      "destination": "/2026/scorecard",
+      "permanent": true
+    },
+    {
+      "source": "/vote",
+      "destination": "/2026/vote",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/|official/|assets/).*)",
