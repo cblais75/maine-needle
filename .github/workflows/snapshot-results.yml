@@ -1,6 +1,7 @@
 # Saves a copy of the live results (needlepoint.news/api/results) to the "results-snapshot" branch.
 # Used Nov 20, 2026 to freeze the final 2026 results into public/results-final.json, so the site
 # stops running the results function (Vercel free-tier CPU limit). Run it by hand from the Actions tab.
+# Dec 23, 2026: the results function is switched off (see api-off/README.md), so this only works after turning it back on.
 name: Snapshot results
 on: workflow_dispatch
 permissions:

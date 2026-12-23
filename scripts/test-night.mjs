@@ -24,7 +24,7 @@ import { readFeed } from "./lib/read-feed.mjs";
 import { gateResults } from "./lib/results-gate.mjs";
 import { simulatedPreview } from "./lib/night-preview.mjs";
 import { runoffStatus, otherShare, RUNOFF_RACES } from "./lib/runoff.mjs";
-import { buildPayload } from "../api/results.js";
+import { buildPayload } from "../api-off/results.js";
 import { GA_BACKUP_ID } from "./lib/discover.mjs";
 
 const ROOT = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), "..");

@@ -969,7 +969,8 @@ export default function MaineDashboard() {
         .catch(() => { if (preview) apply(null); }); // the preview still simulates if no file loads
     // FROZEN RESULTS (Nov 20): every race is called, so the site reads a saved copy of the final results
     // (public/results-final.json, made by the "Snapshot results" GitHub workflow) instead of running the
-    // results function, which was using up Vercel's free CPU allowance. Delete that file to go live again.
+    // results function, which was using up Vercel's free CPU allowance. Dec 23: the server programs are switched
+    // off (folder renamed to api-off); see api-off/README.md to bring them back for a future election night.
     let id = null;
     if (!preview) {
       fetch("/results-final.json", { cache: "no-cache" })
