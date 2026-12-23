@@ -521,7 +521,7 @@ function rollGov(race) {
     }),
   };
 }
-function compute3(units) {
+function compute3(units, extra) {
   const totalW = units.reduce((s, u) => s + u.weight, 0);
   const repW = units.reduce((s, u) => s + u.weight * u.reported, 0);
   const fracIn = totalW ? repW / totalW : 0;
@@ -529,6 +529,14 @@ function compute3(units) {
   const sP = swing("fP", "pP"), sC = swing("fC", "pC"), sB = swing("fB", "pB");
   const projOne = (fk, pk, sw) => units.reduce((s, u) => s + u.weight * (u.reported >= 0.92 ? u[fk] : clamp(u[pk] + sw, 0.01, 0.98)), 0) / totalW;
   let P = projOne("fP", "pP", sP), C = projOne("fC", "pC", sC), B = projOne("fB", "pB", sB);
+  // Once every county is fully counted, use the actual vote totals (plus any certified votes not tied to a
+  // county, like Maine's overseas absentee ballots) instead of the turnout-weighted projection.
+  if (units.length && units.every((u) => u.reported >= 0.98 && u.vP != null)) {
+    const x = extra || {};
+    P = units.reduce((s, u) => s + u.vP, 0) + (x.dem || 0);
+    C = units.reduce((s, u) => s + u.vC, 0) + (x.rep || 0);
+    B = units.reduce((s, u) => s + u.vB, 0) + (x.ind || 0);
+  }
   const tot = P + C + B; P /= tot; C /= tot; B /= tot;
   const se = 0.06 * Math.sqrt(1 - fracIn) + 0.03 * (1 - fracIn) + 0.005;
   // P(candidate i finishes first) = integral of f_i(x) * prod_{j!=i} F_j(x) dx.
@@ -700,7 +708,7 @@ function liveThree(units, counties, state) {
     const c = counties[u.name];
     const counted = c ? (c.dem || 0) + (c.rep || 0) + (c.ind || 0) : 0;
     if (counted <= 0) return { ...u, reported: 0, fP: u.pP, fC: u.pC, fB: u.pB };
-    return { ...u, reported: reportedFrac(counted, u, c, state), precRep: precFrac(c), fP: c.dem / counted, fC: c.rep / counted, fB: (c.ind || 0) / counted };
+    return { ...u, reported: reportedFrac(counted, u, c, state), precRep: precFrac(c), fP: c.dem / counted, fC: c.rep / counted, fB: (c.ind || 0) / counted, vP: c.dem || 0, vC: c.rep || 0, vB: c.ind || 0 };
   });
 }
 function applyLive(race, rdata) {
@@ -1309,7 +1317,7 @@ function Scoreboard({ race, compact }) {
 }
 
 function ThreeBar({ race }) {
-  const m = compute3(race.units);
+  const m = compute3(race.units, race.extra);
   const parts = race.cands.map((c) => ({ ...c, sh: m.proj[c.key], win: m.win[c.key] }));
   const leader = [...parts].sort((a, b) => b.win - a.win)[0];
   const pct = Math.round(leader.win * 100);
@@ -1338,7 +1346,7 @@ function NeedleGrid({ races, onPick }) {
     if (r.type === "tbd") return { fav: "TBD", pct: null, tag: r.tbdChip || "TBD", color: C.brass, sub: r.sub };
     if (r.type === "rcv") return { fav: "RCV", pct: null, tag: "No night-of call", color: C.muted, sub: r.sub };
     if (r.type === "three") {
-      const m = compute3(r.units);
+      const m = compute3(r.units, r.extra);
       const parts = r.cands.map((c) => ({ ...c, win: m.win[c.key] }));
       const lead = [...parts].sort((a, b) => b.win - a.win)[0];
       const pct = Math.round(lead.win * 100);
@@ -1415,7 +1423,7 @@ function Overview({ races, onPick }) {
 function GovDetail({ race, onBack, govB, govMargin, current, night }) {
   const d = readRace(race);
   const paused = isPaused(race, night);
-  const m = compute3(race.units);
+  const m = compute3(race.units, race.extra);
   const parts = race.cands.map((c) => ({ ...c, sh: m.proj[c.key], win: m.win[c.key] }));
   const byShare = [...parts].sort((a, b) => b.sh - a.sh);
   const sorted = [...race.units].sort((a, b) => b.weight - a.weight);
@@ -1800,7 +1808,7 @@ function finalCount(r) {
 // Margin of a called race for tables: "Won by 4.9" (two-candidate vote; three-way: top two).
 function wonBy(r) {
   if (r.type === "three") {
-    const m = compute3(r.units);
+    const m = compute3(r.units, r.extra);
     if (!(m.fracIn > 0)) return null;
     const sh = r.cands.map((c) => m.proj[c.key]).sort((a, b) => b - a);
     return `Won by ${((sh[0] - sh[1]) * 100).toFixed(1)}`;
@@ -1818,7 +1826,7 @@ function readRace(r) {
   if (r.type === "tbd") return { kind: "tbd", fav: "To be decided", favColor: C.brass, pct: null, tag: r.tbdChip || "Nominee TBD", frac: 0 };
   if (r.type === "rcv") return { kind: "rcv", fav: "Sullivan", favColor: RED, pct: null, tag: "Lean R", frac: 0, note: "Ranked-choice rounds counted about two weeks later" };
   if (r.type === "three") {
-    const m = compute3(r.units);
+    const m = compute3(r.units, r.extra);
     const parts = r.cands.map((c) => ({ ...c, sh: m.proj[c.key], win: m.win[c.key] }));
     const lead = [...parts].sort((a, b) => b.win - a.win)[0];
     const pct = Math.round(lead.win * 100);
@@ -3039,7 +3047,7 @@ function embedRead(r) {
   const party = (c) => (c.color === RED ? "R" : c.color === TEAL ? "I" : c.color === IND ? "I" : "D");
   const called = EDITOR_CALLS[r.id];
   if (r.type === "three") {
-    const m = compute3(r.units);
+    const m = compute3(r.units, r.extra);
     const win = called ? r.cands.find((c) => c.key === called) : null;
     const rows = r.cands.map((c) => ({ name: c.short, party: party(c), color: c.color, share: m.proj[c.key], votes: null, won: win === c }))
       .sort((a, b) => b.share - a.share);
