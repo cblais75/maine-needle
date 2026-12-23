@@ -1,6 +1,6 @@
 {
- "asOf": "Nov. 20, 2026",
- "note": "Results are final unofficial counts (99% or more counted) and may shift slightly with certification.",
+ "asOf": "Dec. 23, 2026",
+ "note": "Results are certified counts.",
  "senate": [
   {
    "race": "Georgia",
@@ -16,7 +16,7 @@
    "odds": 75,
    "winner": "Cooper",
    "forecast": 8.5,
-   "result": 19.6
+   "result": 19.7
   },
   {
    "race": "New Hampshire",
@@ -24,7 +24,7 @@
    "odds": 72,
    "winner": "Pappas",
    "forecast": 7.5,
-   "result": 14.3
+   "result": 13.8
   },
   {
    "race": "Minnesota",
@@ -40,7 +40,7 @@
    "odds": 59,
    "winner": "El-Sayed",
    "forecast": 3.0,
-   "result": 6.7
+   "result": 7.1
   },
   {
    "race": "Texas",
@@ -48,7 +48,7 @@
    "odds": 55,
    "winner": "Talarico",
    "forecast": 1.5,
-   "result": 11.7
+   "result": 12.1
   },
   {
    "race": "Ohio (special)",
@@ -56,7 +56,7 @@
    "odds": 53,
    "winner": "Brown",
    "forecast": 1.0,
-   "result": 4.9
+   "result": 5.3
   },
   {
    "race": "Kansas",
@@ -72,7 +72,7 @@
    "odds": 44,
    "winner": "Jackson",
    "forecast": -2.0,
-   "result": 6.2
+   "result": 5.7
   },
   {
    "race": "Iowa",
@@ -96,7 +96,7 @@
    "odds": 38,
    "winner": "Ricketts",
    "forecast": -4.0,
-   "result": -7.3
+   "result": -5.7
   }
  ],
  "governor": [
@@ -140,121 +140,121 @@
  "pollsters": [
   {
    "name": "NYT/Siena",
-   "n": 14,
-   "miss": 2.5,
-   "lean": -1.1,
+   "n": 15,
+   "miss": 2.7,
+   "lean": -1.6,
    "rating": 0.95
-  },
-  {
-   "name": "Cook Political Report (GS Strategy/New River)",
-   "n": 5,
-   "miss": 2.6,
-   "lean": -2.2,
-   "rating": 0.8
-  },
-  {
-   "name": "CNN/SSRS",
-   "n": 9,
-   "miss": 2.8,
-   "lean": -2.5,
-   "rating": 0.9
   },
   {
    "name": "Suffolk University",
    "n": 6,
-   "miss": 2.9,
-   "lean": -2.6,
+   "miss": 2.8,
+   "lean": -2.5,
+   "rating": 0.8
+  },
+  {
+   "name": "CNN/SSRS",
+   "n": 10,
+   "miss": 3.4,
+   "lean": -3.3,
+   "rating": 0.9
+  },
+  {
+   "name": "Washington Post/Schar School",
+   "n": 4,
+   "miss": 3.4,
+   "lean": 0.9,
+   "rating": 0.9
+  },
+  {
+   "name": "Cook Political Report (GS Strategy/New River)",
+   "n": 6,
+   "miss": 3.8,
+   "lean": -3.6,
    "rating": 0.8
   },
   {
    "name": "RedBox Research (A Fight Worth Having)",
    "n": 4,
-   "miss": 3.5,
-   "lean": -3.5,
+   "miss": 3.8,
+   "lean": -3.8,
    "rating": 0.5
   },
   {
    "name": "Data for Progress (D)",
-   "n": 5,
-   "miss": 3.6,
-   "lean": -3.6,
+   "n": 6,
+   "miss": 4.3,
+   "lean": -4.3,
    "rating": 0.6
   },
   {
-   "name": "Washington Post/Schar School",
-   "n": 4,
-   "miss": 3.7,
-   "lean": 0.6,
-   "rating": 0.9
-  },
-  {
    "name": "YouGov",
-   "n": 7,
-   "miss": 4.6,
-   "lean": -4.6,
+   "n": 8,
+   "miss": 4.9,
+   "lean": -4.9,
    "rating": 0.8
   },
   {
    "name": "Echelon Insights",
-   "n": 8,
-   "miss": 4.8,
-   "lean": -3.0,
+   "n": 9,
+   "miss": 5.0,
+   "lean": -3.7,
    "rating": 0.75
-  },
-  {
-   "name": "Marist Poll",
-   "n": 8,
-   "miss": 5.2,
-   "lean": -5.2,
-   "rating": 0.9
-  },
-  {
-   "name": "InsiderAdvantage",
-   "n": 7,
-   "miss": 5.4,
-   "lean": -5.2,
-   "rating": 0.6
-  },
-  {
-   "name": "Verasight/VoteHub",
-   "n": 3,
-   "miss": 5.5,
-   "lean": -5.5,
-   "rating": 0.5
   },
   {
    "name": "National Public Affairs (R)",
    "n": 3,
-   "miss": 5.9,
-   "lean": -3.0,
+   "miss": 5.3,
+   "lean": -3.5,
    "rating": 0.6
   },
   {
-   "name": "Fox News (Beacon/Shaw)",
-   "n": 5,
-   "miss": 6.2,
-   "lean": -6.1,
+   "name": "Marist Poll",
+   "n": 9,
+   "miss": 6.0,
+   "lean": -6.0,
    "rating": 0.9
   },
   {
-   "name": "Emerson College",
-   "n": 5,
-   "miss": 6.5,
-   "lean": -6.5,
-   "rating": 0.85
+   "name": "InsiderAdvantage",
+   "n": 8,
+   "miss": 6.1,
+   "lean": -6.0,
+   "rating": 0.6
+  },
+  {
+   "name": "Verasight/VoteHub",
+   "n": 4,
+   "miss": 6.8,
+   "lean": -6.8,
+   "rating": 0.5
   },
   {
    "name": "Rasmussen Reports",
    "n": 7,
-   "miss": 6.9,
-   "lean": -6.9,
+   "miss": 7.0,
+   "lean": -7.0,
    "rating": 0.5
+  },
+  {
+   "name": "Fox News (Beacon/Shaw)",
+   "n": 6,
+   "miss": 7.2,
+   "lean": -7.2,
+   "rating": 0.9
+  },
+  {
+   "name": "Emerson College",
+   "n": 6,
+   "miss": 7.3,
+   "lean": -7.3,
+   "rating": 0.85
   },
   {
    "name": "co/efficient",
    "n": 4,
-   "miss": 7.0,
-   "lean": -7.0,
+   "miss": 7.3,
+   "lean": -7.3,
    "rating": 0.55
   },
   {
@@ -266,16 +266,16 @@
   },
   {
    "name": "Quantus Insights",
-   "n": 4,
+   "n": 5,
    "miss": 10.3,
    "lean": -10.3,
    "rating": 0.6
   }
  ],
  "pollsSummary": {
-  "polls": 157,
-  "races": 17,
-  "avgMiss": 5.1,
-  "avgLeanR": 4.3
+  "polls": 181,
+  "races": 20,
+  "avgMiss": 5.6,
+  "avgLeanR": 5.0
  }
 }

@@ -2792,7 +2792,7 @@ function ScorecardView({ wide }) {
       </section>
       <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         <SectionHead title="Which pollsters got it right" size={wide ? 28 : 22} />
-        <p style={{ margin: 0, fontFamily: serif, fontSize: 17, lineHeight: 1.55, color: C.body, maxWidth: 900 }}>{`Each pollster's final poll in every race we tracked from Oct. 4 on, ${sc.pollsSummary.polls} polls across ${sc.pollsSummary.races} races, compared with the result. The average poll was ${sc.pollsSummary.avgLeanR} points too Republican, and ${sc.pollsters.every((p) => p.lean < 0) ? "every pollster below" : `${sc.pollsters.filter((p) => p.lean < 0).length} of the ${sc.pollsters.length} pollsters below`} leaned that way. Pollsters with three or more races, best first.`}</p>
+        <p style={{ margin: 0, fontFamily: serif, fontSize: 17, lineHeight: 1.55, color: C.body, maxWidth: 900 }}>{`Each pollster's final poll in every race we tracked from Oct. 4 on, ${sc.pollsSummary.polls} polls across ${sc.pollsSummary.races} races, compared with the result. The average poll was ${sc.pollsSummary.avgLeanR.toFixed(1)} points too Republican, and ${sc.pollsters.every((p) => p.lean < 0) ? "every pollster below" : `${sc.pollsters.filter((p) => p.lean < 0).length} of the ${sc.pollsters.length} pollsters below`} leaned that way. Pollsters with three or more races, best first.`}</p>
         {wrap(<>
           <thead><tr><th style={th}>#</th><th style={th}>Pollster</th><th style={th}>Our rating</th>{wide && <th style={th}>Races</th>}<th style={th}>Average miss</th>{wide && <th style={th}>Leaned</th>}</tr></thead>
           <tbody>{sc.pollsters.map((p, i) => { const t = tierOf(p.rating); return (
