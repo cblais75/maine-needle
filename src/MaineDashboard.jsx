@@ -711,17 +711,19 @@ function liveThree(units, counties, state) {
     return { ...u, reported: reportedFrac(counted, u, c, state), precRep: precFrac(c), fP: c.dem / counted, fC: c.rep / counted, fB: (c.ind || 0) / counted, vP: c.dem || 0, vC: c.rep || 0, vB: c.ind || 0 };
   });
 }
-function applyLive(race, rdata) {
+function applyLive(race, rdata, certified) {
   if (!rdata || !rdata.counties) return { ...race, liveOn: false };
   const hasData = Object.values(rdata.counties).some((c) => ((c.dem || 0) + (c.rep || 0) + (c.ind || 0)) > 0);
   if (!hasData) return { ...race, liveOn: false };
-  const units = race.type === "three" ? liveThree(race.units, rdata.counties, race.state) : liveTwoWay(race.units, rdata.counties, race.state);
+  let units = race.type === "three" ? liveThree(race.units, rdata.counties, race.state) : liveTwoWay(race.units, rdata.counties, race.state);
   if (!units.some((u) => u.reported > 0)) return { ...race, liveOn: false };
-  return { ...race, units, liveOn: true, extra: rdata.extra || null };
+  // A certified count is complete by definition, even where the turnout estimate guessed higher.
+  if (certified) units = units.map((u) => (u.reported > 0 ? { ...u, reported: 1 } : u));
+  return { ...race, units, liveOn: true, extra: rdata.extra || null, certified: certified || null };
 }
 function applyAllLive(races, results) {
   if (!results || !results.races) return races;
-  return races.map((r) => results.races[r.id] ? applyLive(r, results.races[r.id]) : r);
+  return races.map((r) => results.races[r.id] ? applyLive(r, results.races[r.id], results.certified && results.certified[r.id]) : r);
 }
 
 // Typewriter font is gone from labels; numbers line up via tabular figures (see GLOBAL_CSS).
