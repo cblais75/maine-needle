@@ -1869,7 +1869,7 @@ function headlineFor(r, d) {
 }
 function dekFor(r, d, current) {
   const f = finalCount(r);
-  if (f && d.frac > 0) return `${f.w.short} beat ${f.l.short} by ${f.pts.toFixed(1)} points, ${fmtVotes(f.votes)} votes, with ${Math.round(d.frac * 100)}% of the expected vote counted.`;
+  if (f && d.frac > 0) return `${f.w.short} beat ${f.l.short} by ${f.pts.toFixed(1)} points, ${fmtVotes(f.votes)} votes, with ${Math.round(d.frac * 100)}% of the expected vote counted.${r.id === "cd2" && r.certified ? " No one passed 50% in the first round, so ranked-choice votes were counted; LePage won the final round 170,890 to 165,432." : ""}`;
   if (d.frac > 0 && d.m) return swingCaption(r, d.m);
   const pc = current && current[pollKey(r.id)];
   if (!pc || pc.margin == null || d.kind !== "two") return r.note || "";
