@@ -1,0 +1,283 @@
+{
+ "_comment": "Front page 2027 race guide. Edit by hand as candidates enter/leave and ratings change. 'Up next' on the front page is built from the dates here plus data/specials.json and hides dates that have passed.",
+ "asOf": "Dec. 23, 2026",
+ "calendar": [
+  {
+   "date": "2027-02-23",
+   "race": "Chicago mayor",
+   "what": "Election"
+  },
+  {
+   "date": "2027-04-06",
+   "race": "Chicago mayor",
+   "what": "Runoff, if needed"
+  },
+  {
+   "date": "2027-04-06",
+   "race": "Denver mayor",
+   "what": "Election"
+  },
+  {
+   "date": "2027-04-06",
+   "race": "Wisconsin Supreme Court",
+   "what": "Election"
+  },
+  {
+   "date": "2027-05-18",
+   "race": "Kentucky governor",
+   "what": "Primaries"
+  },
+  {
+   "date": "2027-05-18",
+   "race": "Philadelphia mayor",
+   "what": "Primaries"
+  },
+  {
+   "date": "2027-05-18",
+   "race": "Pennsylvania Supreme Court",
+   "what": "Primaries"
+  },
+  {
+   "date": "2027-06-08",
+   "race": "New Jersey legislature",
+   "what": "Primaries"
+  },
+  {
+   "date": "2027-06-15",
+   "race": "Virginia legislature",
+   "what": "Primaries"
+  },
+  {
+   "date": "2027-08-03",
+   "race": "Mississippi governor and legislature",
+   "what": "Primaries"
+  },
+  {
+   "date": "2027-08-31",
+   "race": "Mississippi governor and legislature",
+   "what": "Primary runoffs, if needed"
+  },
+  {
+   "date": "2027-10-09",
+   "race": "Louisiana governor",
+   "what": "All-party primary"
+  },
+  {
+   "date": "2027-11-02",
+   "race": "Kentucky and Mississippi governors",
+   "what": "Election"
+  },
+  {
+   "date": "2027-11-02",
+   "race": "Dallas, Houston and Philadelphia mayors",
+   "what": "Election"
+  },
+  {
+   "date": "2027-11-02",
+   "race": "Virginia and New Jersey legislatures",
+   "what": "Election"
+  },
+  {
+   "date": "2027-11-02",
+   "race": "Pennsylvania Supreme Court",
+   "what": "Election"
+  },
+  {
+   "date": "2027-11-20",
+   "race": "Louisiana governor",
+   "what": "Runoff, if needed"
+  }
+ ],
+ "governors": [
+  {
+   "name": "Kentucky",
+   "when": "Nov. 2 · Primaries May 18",
+   "rating": "Cook: Lean Republican",
+   "status": "Open seat. Gov. Andy Beshear (D) is term-limited.",
+   "cands": [
+    [
+     "Rocky Adkins",
+     "D",
+     "former Beshear adviser"
+    ],
+    [
+     "Jacqueline Coleman",
+     "D",
+     "lieutenant governor"
+    ],
+    [
+     "James Comer",
+     "R",
+     "U.S. representative"
+    ]
+   ],
+   "link": {
+    "label": "First poll of the race",
+    "url": "https://www.lpm.org/news/2026-12-08/early-poll-gives-first-look-at-kentuckys-2027-race-for-governor"
+   }
+  },
+  {
+   "name": "Louisiana",
+   "when": "Oct. 9 · Runoff Nov. 20 if needed",
+   "rating": "Cook: Lean Republican",
+   "status": "Gov. Jeff Landry (R) can seek a second term and is expected to run. All candidates share one ballot, and a majority wins outright.",
+   "cands": [
+    [
+     "Dustin Granger",
+     "D",
+     "state party treasurer"
+    ],
+    [
+     "Jeff Landry",
+     "R",
+     "governor, expected to run"
+    ]
+   ],
+   "link": {
+    "label": "Granger enters the race",
+    "url": "https://lailluminator.com/2026/12/01/dustin-granger-becomes-first-democrat-to-enter-2027-governors-race/"
+   }
+  },
+  {
+   "name": "Mississippi",
+   "when": "Nov. 2 · Primaries Aug. 3",
+   "rating": "Cook: Lean Republican",
+   "status": "Open seat. Gov. Tate Reeves (R) is term-limited.",
+   "cands": [
+    [
+     "Ivana Williams",
+     "D",
+     ""
+    ],
+    [
+     "Priscilla Williams-Till",
+     "D",
+     ""
+    ],
+    [
+     "Lynn Fitch",
+     "R",
+     "attorney general"
+    ],
+    [
+     "Andy Gipson",
+     "R",
+     "agriculture commissioner"
+    ],
+    [
+     "Philip Gunn",
+     "R",
+     "former House speaker"
+    ],
+    [
+     "Shad White",
+     "R",
+     "state auditor"
+    ]
+   ],
+   "link": {
+    "label": "White enters the race",
+    "url": "https://mississippitoday.org/2026/11/09/auditor-shad-white-announces-run-for-mississippi-governor/"
+   }
+  }
+ ],
+ "mayors": [
+  {
+   "name": "Chicago",
+   "when": "Feb. 23 · Runoff April 6 if needed",
+   "status": "Mayor Brandon Johnson is seeking a second term. Of 16 people who filed, 14 were still on the list on Dec. 17. Several face challenges to their petitions, including Johnson and Mendoza.",
+   "names": "Also running: Alexi Giannoulias, Susana Mendoza, Maria Pappas, Mike Quigley, Willie Wilson and others.",
+   "link": {
+    "label": "Who filed",
+    "url": "https://www.cbsnews.com/chicago/news/who-is-running-chicago-mayor-2027-municipal-election/"
+   }
+  },
+  {
+   "name": "Denver",
+   "when": "April 6",
+   "status": "Mayor Mike Johnston is seeking a second term.",
+   "names": "Also running: Lisa Calderón, Shontel Lewis and others.",
+   "link": {
+    "label": "Johnston files to run",
+    "url": "https://www.denvergazette.com/2026/08/10/denver-mayor-mike-johnston-files-to-run-for-reelection-in-2027/"
+   }
+  },
+  {
+   "name": "Dallas",
+   "when": "Nov. 2",
+   "status": "Open seat. Mayor Eric Johnson is term-limited.",
+   "names": "First to announce: Michael Hinojosa, former schools superintendent. A large field is expected.",
+   "link": {
+    "label": "Hinojosa enters the race",
+    "url": "https://www.dallasobserver.com/news/former-disd-chief-hinojosa-enters-2027-dallas-mayor-race-40695707/"
+   }
+  },
+  {
+   "name": "Houston",
+   "when": "Nov. 2",
+   "status": "Mayor John Whitmire is seeking a second term.",
+   "names": "Also running: Neeloy Azad. City Controller Chris Hollins is considering it.",
+   "link": {
+    "label": "The state of the race",
+    "url": "https://www.houstonpublicmedia.org/articles/news/city-of-houston/2026/12/12/569004/houston-mayor-whitmire-could-feel-headaches-in-2027-election-after-progressive-gains-and-blue-wave/"
+   }
+  },
+  {
+   "name": "Philadelphia",
+   "when": "Nov. 2 · Primaries May 18",
+   "status": "Mayor Cherelle Parker (D) is expected to seek a second term.",
+   "names": "Also running: Fareed Abdullah (D), Shania Bennett (D) and Lynn Landes (R).",
+   "link": {
+    "label": "Bennett enters the race",
+    "url": "https://whyy.org/articles/shania-bennett-philadelphia-mayor-candidate-parker/"
+   }
+  }
+ ],
+ "others": [
+  {
+   "name": "Wisconsin Supreme Court",
+   "when": "April 6",
+   "status": "One open seat. Liberals hold a 5–2 majority and keep it either way. Judge Pedro Colón, backed by liberals, is running. Federal prosecutor Megan Thomas, backed by conservatives, is collecting signatures to get on the ballot.",
+   "link": {
+    "label": "Thomas moves to run",
+    "url": "https://fox11online.com/news/state/federal-prosecutor-moves-to-enter-wisconsin-supreme-court-race-megan-thomas-scowis-pedro-colon-annette-ziegler"
+   }
+  },
+  {
+   "name": "Pennsylvania Supreme Court",
+   "when": "Nov. 2 · Primaries May 18",
+   "status": "Control is at stake. Two open seats were both won by Democrats. Republicans would take the majority by winning both, as long as voters also keep Justice Sallie Mundy (R).",
+   "link": {
+    "label": "What's at stake",
+    "url": "https://www.wesanews.org/politics-government/2026-11-13/supreme-court-pennsylvania-election"
+   }
+  },
+  {
+   "name": "Virginia legislature",
+   "when": "Nov. 2 · Primaries June 15",
+   "status": "Every seat is up. Democrats hold the Senate 21–19 and the House of Delegates 64–36.",
+   "link": {
+    "label": "Seat by seat",
+    "url": "https://www.multistate.us/elections/state/virginia"
+   }
+  },
+  {
+   "name": "New Jersey legislature",
+   "when": "Nov. 2 · Primaries June 8",
+   "status": "Every seat is up. Democrats hold the Senate 25–15 and the Assembly 57–23.",
+   "link": {
+    "label": "Senate race guide",
+    "url": "https://en.wikipedia.org/wiki/2027_New_Jersey_Senate_election"
+   }
+  },
+  {
+   "name": "Louisiana and Mississippi legislatures",
+   "when": "Same days as their governor races",
+   "status": "Every seat is up in both states. Republicans control all four chambers.",
+   "link": {
+    "label": "All 2027 legislatures",
+    "url": "https://en.wikipedia.org/wiki/2027_United_States_state_legislative_elections"
+   }
+  }
+ ]
+}

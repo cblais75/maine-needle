@@ -16,6 +16,7 @@ import msBaseline from "../data/ms-baseline.json";
 import akCount from "../data/ak-count.json";
 import scorecard from "../data/scorecard-2026.json";
 import specials from "../data/specials.json";
+import races2027 from "../data/races-2027.json";
 import senateCards from "../data/senate-cards.json";
 import governorCards from "../data/governor-cards.json";
 import { gateResults, stateOpen } from "../scripts/lib/results-gate.mjs";
@@ -2864,40 +2865,108 @@ function ScorecardView({ wide }) {
 // ---- Special elections tracker (Nov 14) ----
 // Each special election next to how the same district voted for president in 2024. Data: data/specials.json,
 // updated by hand as results come in ("results" holds the 2027-28 cycle; "house" the 2025-26 House specials).
-// ---- Front page from Dec 23, 2026: the races coming up next (2027). Placeholder until the 2027 race guide is built. ----
+// ---- Front page from Dec 23, 2026: the 2027 race guide. Facts live in data/races-2027.json (edited by hand). ----
+// "Up next" merges that calendar with the special elections and drops dates that have passed.
+const US_NAMES = { LA: "Louisiana", FL: "Florida", MS: "Mississippi", AR: "Arkansas" };
+function upNext(max) {
+  const n = new Date(), pad = (x) => String(x).padStart(2, "0");
+  const today = `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}`;
+  const sp = {};
+  for (const x of specials.upcoming || []) {
+    const chamber = x.seat.replace(/ District .*/, ""), num = (x.seat.match(/District (.*)/) || ["", ""])[1];
+    const k = `${x.date}|${x.state}|${chamber}`;
+    (sp[k] = sp[k] || { date: x.date, state: x.state, chamber, kind: x.kind, nums: [] }).nums.push(num);
+  }
+  const spec = Object.values(sp).map((g) => ({ date: g.date, race: `${US_NAMES[g.state] || g.state} ${g.chamber}: ${g.nums.length > 1 ? `${g.nums.length} special elections` : `District ${g.nums[0]} special election`}`, what: g.kind }));
+  return [...spec, ...races2027.calendar].filter((x) => x.date >= today).sort((a, b) => a.date.localeCompare(b.date)).slice(0, max);
+}
 function HomeView({ wide, go, briefing }) {
+  const g = races2027;
   const posts = (briefing || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 3);
-  const card = { display: "flex", flexDirection: "column", gap: 8, padding: wide ? "18px 20px" : "14px 14px", border: `1px solid ${C.line}`, background: C.panel, textAlign: "left", cursor: "pointer", color: C.text, font: "inherit" };
+  const next = upNext(wide ? 6 : 5);
+  const partyColor = (p) => (p === "D" ? BLUE : p === "R" ? RED : C.muted);
+  const box = { display: "flex", flexDirection: "column", gap: 8, padding: wide ? "18px 20px" : "14px 14px", border: `1px solid ${C.line}`, background: C.panel, minWidth: 0 };
+  const btn = { ...box, textAlign: "left", cursor: "pointer", color: C.text, font: "inherit" };
+  const small = { margin: 0, fontSize: 15, lineHeight: 1.5, color: C.body };
+  const more = (l) => l && <a href={l.url} target="_blank" rel="noopener noreferrer" style={{ marginTop: "auto", paddingTop: 4, fontSize: 14, fontWeight: 600, color: C.text }}>{l.label}</a>;
+  const day = (d) => new Date(`${d}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const cols = (n) => ({ display: "grid", gridTemplateColumns: wide ? `repeat(${n}, minmax(0, 1fr))` : "minmax(0, 1fr)", gap: 14 });
+  const title = (t, size = 24) => <h3 style={{ margin: 0, fontFamily: serif, fontSize: size, fontWeight: 600, lineHeight: 1.15 }}>{t}</h3>;
+  const sec = { display: "flex", flexDirection: "column", gap: 12 };
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 30 }}>
-      <section style={{ display: "flex", flexDirection: "column", gap: 12, paddingBottom: 20, borderBottom: `2px solid ${C.text}` }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: wide ? 38 : 30 }}>
+      <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         <h1 style={{ margin: 0, fontFamily: serif, fontWeight: 600, fontSize: wide ? 46 : 32, letterSpacing: -0.8 }}>2027 elections</h1>
-        <p style={{ ...deckStyle(wide), maxWidth: 900 }}>Needlepoint's guide to the races on the ballot in 2027 is on the way. Until then, here are the special elections coming up and the latest from the Briefing.</p>
+        <p style={{ ...deckStyle(wide), maxWidth: 900 }}>Three governors, five big-city mayors, two state supreme courts and four legislatures: who's running and when they vote.</p>
+        <p style={{ margin: 0, fontSize: 13, color: C.muted }}>Updated {g.asOf}</p>
       </section>
-      <section style={{ display: "grid", gridTemplateColumns: wide ? "1fr 1fr" : "1fr", gap: 14 }}>
-        <button onClick={() => go("dashboard")} style={card}>
-          <span style={kicker()}>2026 archive</span>
-          <span style={{ fontFamily: serif, fontSize: 24, fontWeight: 600 }}>2026 results: all 22 races, certified</span>
-          <span style={{ fontSize: 15, color: C.body, lineHeight: 1.5 }}>Every needle, county map and result from the 2026 midterms, plus Senate control, the polls and the scorecard.</span>
-        </button>
-        <button onClick={() => go("pres")} style={card}>
-          <span style={kicker()}>2028</span>
-          <span style={{ fontFamily: serif, fontSize: 24, fontWeight: 600 }}>The 2028 presidential race</span>
-          <span style={{ fontSize: 15, color: C.body, lineHeight: 1.5 }}>Who's running, who's out, and the polls once they matter. Coming soon.</span>
-        </button>
+      <section style={sec}>
+        <SectionHead title="Up next" size={wide ? 28 : 22} />
+        <div>{next.map((x) => (
+          <div key={x.date + x.race + x.what} style={{ display: "grid", gridTemplateColumns: wide ? "90px minmax(0,1fr) minmax(0,1fr)" : "64px minmax(0,1fr)", columnGap: 12, alignItems: "baseline", padding: "10px 0", borderBottom: `1px solid ${C.line}` }}>
+            <span style={{ fontSize: 15, fontWeight: 700 }}>{day(x.date)}</span>
+            <span style={{ fontFamily: serif, fontSize: 19, fontWeight: 600, lineHeight: 1.25 }}>{x.race}</span>
+            <span style={{ gridColumn: wide ? "auto" : 2, fontSize: 14, color: C.muted }}>{x.what}</span>
+          </div>
+        ))}</div>
+      </section>
+      <section style={sec}>
+        <SectionHead title="Governors" size={wide ? 28 : 22} />
+        <div style={cols(3)}>{g.governors.map((r) => (
+          <div key={r.name} style={box}>
+            {title(r.name)}
+            <span style={{ fontSize: 14, fontWeight: 600, color: C.muted }}>{r.when}</span>
+            <p style={small}>{r.status}</p>
+            <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>{r.cands.map(([n, p, w]) => (
+              <li key={n} style={{ fontSize: 15, lineHeight: 1.6 }}><b>{n}</b> <span style={{ fontWeight: 700, color: partyColor(p) }}>({p})</span>{w && <span style={{ color: C.muted }}> {w}</span>}</li>
+            ))}</ul>
+            <span style={{ fontSize: 14, fontWeight: 600 }}>{r.rating}</span>
+            {more(r.link)}
+          </div>
+        ))}</div>
+        <p style={{ margin: 0, fontSize: 13, color: C.muted }}>Lists show the main candidates so far, by party and then name. Ratings are from the Cook Political Report, Dec. 10.</p>
+      </section>
+      <section style={sec}>
+        <SectionHead title="Mayors" size={wide ? 28 : 22} />
+        <div style={cols(3)}>{g.mayors.map((r) => (
+          <div key={r.name} style={{ ...box, gap: 6 }}>
+            {title(r.name, 21)}
+            <span style={{ fontSize: 14, fontWeight: 600, color: C.muted }}>{r.when}</span>
+            <p style={small}>{r.status} {r.names}</p>
+            {more(r.link)}
+          </div>
+        ))}</div>
+      </section>
+      <section style={sec}>
+        <SectionHead title="Courts and legislatures" size={wide ? 28 : 22} />
+        <div>{g.others.map((r) => (
+          <div key={r.name} style={{ display: "grid", gridTemplateColumns: wide ? "300px minmax(0,1fr)" : "minmax(0,1fr)", columnGap: 24, rowGap: 4, padding: "12px 0", borderBottom: `1px solid ${C.line}` }}>
+            <div>{title(r.name, 20)}<span style={{ fontSize: 14, fontWeight: 600, color: C.muted }}>{r.when}</span></div>
+            <p style={small}>{r.status} <a href={r.link.url} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 600, color: C.text, whiteSpace: "nowrap" }}>{r.link.label}</a></p>
+          </div>
+        ))}</div>
       </section>
       {posts.length > 0 && (
-        <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+        <section style={sec}>
           <SectionHead title="Latest from the Briefing" size={wide ? 28 : 22} />
-          {posts.map((p) => (
-            <button key={p.title} onClick={() => go("briefing")} style={{ ...card, background: "transparent", border: "none", borderBottom: `1px solid ${C.line}`, padding: "10px 0" }}>
+          <div>{posts.map((p) => (
+            <button key={p.title} onClick={() => go("briefing")} style={{ ...btn, width: "100%", gap: 2, background: "transparent", border: "none", borderBottom: `1px solid ${C.line}`, padding: "10px 0" }}>
               <span style={{ fontSize: 13, color: C.muted }}>{fmtDate(p.date)}</span>
-              <span style={{ fontFamily: serif, fontSize: 21, fontWeight: 600 }}>{p.title}</span>
+              <span style={{ fontFamily: serif, fontSize: 20, fontWeight: 600 }}>{p.title}</span>
             </button>
-          ))}
+          ))}</div>
         </section>
       )}
-      <SpecialsView wide={wide} />
+      <section style={cols(3)}>
+        {[["specials", "Special elections", "Every special election, and how far each one swung from 2024."],
+          ["pres", "2028 presidential race", "Who's running, who's out, and the polls once they matter. Coming soon."],
+          ["dashboard", "2026 results", "All 22 races we covered, with certified results and county maps."]].map(([k, t, d]) => (
+          <button key={k} onClick={() => go(k)} style={btn}>
+            <span style={{ fontFamily: serif, fontSize: 21, fontWeight: 600 }}>{t}</span>
+            <span style={{ fontSize: 15, color: C.body, lineHeight: 1.5 }}>{d}</span>
+          </button>
+        ))}
+      </section>
     </div>
   );
 }
@@ -2968,7 +3037,7 @@ function SpecialsView({ wide }) {
       </section>
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
         {tile(mg(houseAvg), `Average swing in the ${house.length} House special elections of 2025 and 2026 with a Democrat facing a Republican.`, BLUE)}
-        {tile(`${fl.toD} of ${fl.count}`, `State legislative seats that changed parties in 2026 special elections went from Republican to Democratic.`, BLUE)}
+        {tile(`${fl.toD} of ${fl.count}`, `Of the 2026 state legislative special election flips we've tracked, this many went from Republican to Democratic.`, BLUE)}
         {tile(mg(sp.legisMedian), "Median swing in 2026 state legislative specials, as measured by MultiState.", BLUE)}
       </div>
       <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -2983,7 +3052,12 @@ function SpecialsView({ wide }) {
           <h3 style={{ margin: "12px 0 0", fontFamily: serif, fontSize: 21, fontWeight: 600 }}>Results so far this cycle · average {mg(avg(cycle))}</h3>
           {table(cycle)}
         </> : <p style={{ margin: 0, fontSize: 14, color: C.muted }}>No Democrat-versus-Republican results yet this cycle. Each one gets added here, with its swing, once it is decided.</p>}
-        {(sp.noSwing || []).length > 0 && <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: C.body }}><b style={{ color: C.text }}>Also decided:</b> {sp.noSwing.map((x) => `${STATE_NAMES[x.state] || x.state} ${x.seat} (${x.winner}, ${x.share}, ${fmtDate(x.date)})`).join("; ")}. <span style={{ color: C.muted }}>{sp.noSwingNote}</span></p>}
+        {(sp.noSwing || []).length > 0 && <div style={{ fontSize: 14, lineHeight: 1.55, color: C.body }}>
+          <p style={{ margin: 0 }}><b style={{ color: C.text }}>Also decided.</b> {sp.noSwingNote}</p>
+          <ul style={{ margin: "6px 0 0", paddingLeft: 20 }}>{sp.noSwing.map((x) => (
+            <li key={x.state + x.seat + x.date}><b style={{ color: C.text }}>{STATE_NAMES[x.state] || x.state} {x.seat}</b> ({fmtDate(x.date)}): {x.winner}, {x.share}. <span style={{ color: C.muted }}>{x.why.charAt(0).toUpperCase() + x.why.slice(1)}.</span></li>
+          ))}</ul>
+        </div>}
       </section>
       <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         <SectionHead title="The 2025–26 House special elections" note={`Average swing ${mg(houseAvg)}`} size={wide ? 28 : 22} />
@@ -2992,7 +3066,7 @@ function SpecialsView({ wide }) {
       </section>
       <section style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         <SectionHead title="State legislative seats that flipped in 2026" size={wide ? 24 : 20} />
-        <p style={{ margin: 0, fontFamily: serif, fontSize: 17, lineHeight: 1.55, color: C.body }}>{`All ${fl.count} went from Republican to Democratic: ${fl.list.join(", ")}.`}</p>
+        <p style={{ margin: 0, fontFamily: serif, fontSize: 17, lineHeight: 1.55, color: C.body }}>{`All ${fl.count} flips we've tracked went from Republican to Democratic: ${fl.list.join(", ")}.`}</p>
       </section>
       <p style={{ margin: 0, fontSize: 13, lineHeight: 1.6, color: C.muted }}>Sources: {sp.sources.map((x, i) => <span key={x.url}>{i ? " · " : ""}<a href={x.url} target="_blank" rel="noopener">{x.name}</a></span>)}. Results come from Ballotpedia and news reports of each race. 2024 presidential margins are rounded to the nearest point.</p>
     </div>

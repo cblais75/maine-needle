@@ -1,188 +1,263 @@
 {
-  "asOf": "Dec. 3, 2026",
-  "note": "Margins are the Democrat minus the Republican, in points. Swing is how much better (or worse) the Democrat did than Kamala Harris did in the same district in 2024.",
-  "upcoming": [
-    {
-      "date": "2026-12-12",
-      "state": "LA",
-      "seat": "State House District 92",
-      "kind": "Special",
-      "was": "Joe Stagni"
-    },
-    {
-      "date": "2026-12-15",
-      "state": "AR",
-      "seat": "State Senate District 18",
-      "kind": "Special",
-      "was": "Jonathan Dismang"
-    },
-    {
-      "date": "2026-12-22",
-      "state": "MS",
-      "seat": "State Senate District 34",
-      "kind": "Special (runoff Jan. 19 if needed)",
-      "was": "Juan Barnett"
-    }
-  ],
-  "results": [],
-  "house": [
-    {
-      "date": "2025-04-01",
-      "state": "FL",
-      "seat": "FL-1",
-      "winner": "Jimmy Patronis",
-      "party": "R",
-      "d": 42.26,
-      "r": 56.86,
-      "pres": -37,
-      "why": "Matt Gaetz resigned"
-    },
-    {
-      "date": "2025-04-01",
-      "state": "FL",
-      "seat": "FL-6",
-      "winner": "Randy Fine",
-      "party": "R",
-      "d": 42.69,
-      "r": 56.68,
-      "pres": -30,
-      "why": "Mike Waltz became national security adviser"
-    },
-    {
-      "date": "2025-09-09",
-      "state": "VA",
-      "seat": "VA-11",
-      "winner": "James Walkinshaw",
-      "party": "D",
-      "d": 75.14,
-      "r": 24.67,
-      "pres": 34,
-      "why": "Gerry Connolly died"
-    },
-    {
-      "date": "2025-09-23",
-      "state": "AZ",
-      "seat": "AZ-7",
-      "winner": "Adelita Grijalva",
-      "party": "D",
-      "d": 68.92,
-      "r": 29.42,
-      "pres": 22,
-      "why": "Raúl Grijalva died"
-    },
-    {
-      "date": "2025-12-02",
-      "state": "TN",
-      "seat": "TN-7",
-      "winner": "Matt Van Epps",
-      "party": "R",
-      "d": 45.06,
-      "r": 53.9,
-      "pres": -22,
-      "why": "Mark Green resigned"
-    },
-    {
-      "date": "2026-04-07",
-      "state": "GA",
-      "seat": "GA-14",
-      "winner": "Clay Fuller",
-      "party": "R",
-      "d": 44.1,
-      "r": 55.9,
-      "pres": -37,
-      "why": "Marjorie Taylor Greene resigned",
-      "note": "Runoff"
-    },
-    {
-      "date": "2026-04-16",
-      "state": "NJ",
-      "seat": "NJ-11",
-      "winner": "Analilia Mejia",
-      "party": "D",
-      "d": 60,
-      "r": 39,
-      "pres": 9,
-      "why": "Mikie Sherrill became governor"
-    },
-    {
-      "date": "2026-06-02",
-      "state": "CA",
-      "seat": "CA-1",
-      "winner": "James Gallagher",
-      "party": "R",
-      "d": 35.8,
-      "r": 63.3,
-      "pres": -25,
-      "why": "Doug LaMalfa died",
-      "note": "All-party primary; all Democrats vs. all Republicans"
-    }
-  ],
-  "sameParty": [
-    {
-      "date": "2026-01-31",
-      "seat": "TX-18",
-      "winner": "Christian Menefee"
-    },
-    {
-      "date": "2026-08-18",
-      "seat": "CA-14",
-      "winner": "Aisha Wahab"
-    },
-    {
-      "date": "2026-08-25",
-      "seat": "GA-13",
-      "winner": "Everton Blair Jr."
-    }
-  ],
-  "flips2026": {
-    "count": 8,
-    "toD": 8,
-    "toR": 0,
-    "list": [
-      "Arkansas House 70",
-      "New Hampshire House Carroll 7",
-      "Florida Senate 14",
-      "Florida House 87",
-      "Pennsylvania House 12",
-      "North Dakota House 42",
-      "Texas House 93",
-      "West Virginia Senate 17"
-    ]
+ "asOf": "Dec. 23, 2026",
+ "note": "Margins are the Democrat minus the Republican, in points. Swing is how much better (or worse) the Democrat did than Kamala Harris did in the same district in 2024.",
+ "upcoming": [
+  {
+   "date": "2027-01-26",
+   "state": "FL",
+   "seat": "State Senate District 39",
+   "kind": "Primaries (election April 6 if needed)",
+   "was": "Bryan Avila (R)"
   },
-  "legisMedian": 10.4,
-  "sources": [
-    {
-      "name": "Ballotpedia: special elections to the 119th Congress",
-      "url": "https://ballotpedia.org/Special_elections_to_the_119th_United_States_Congress_(2025-2026)"
-    },
-    {
-      "name": "Ballotpedia: state legislative special elections, 2026",
-      "url": "https://ballotpedia.org/State_legislative_special_elections,_2026"
-    },
-    {
-      "name": "MultiState: 2026 special elections swing analysis",
-      "url": "https://www.multistate.us/elections/special-elections-2026.html"
-    },
-    {
-      "name": "Magnolia Tribune: results in Mississippi's runoff elections",
-      "url": "https://magnoliatribune.com/2026/12/02/results-in-mississippis-runoff-elections/"
-    }
-  ],
-  "noSwing": [
-    {
-      "date": "2026-12-01",
-      "state": "MS",
-      "seat": "State House District 70",
-      "winner": "Marcus Cheatham",
-      "share": "51%"
-    },
-    {
-      "date": "2026-12-01",
-      "state": "MS",
-      "seat": "State House District 77",
-      "winner": "Melissa Sullivan",
-      "share": "65%"
-    }
-  ],
-  "noSwingNote": "Mississippi's special elections don't list party labels on the ballot, so these runoffs can't be compared with the 2024 presidential vote."
+  {
+   "date": "2027-02-06",
+   "state": "LA",
+   "seat": "State House District 22",
+   "kind": "All-party primary (runoff March 13 if needed)",
+   "was": "Gabe Firment (R)"
+  },
+  {
+   "date": "2027-02-06",
+   "state": "LA",
+   "seat": "State House District 61",
+   "kind": "All-party primary (runoff March 13 if needed)",
+   "was": "C. Denise Marcelle (D)"
+  },
+  {
+   "date": "2027-02-06",
+   "state": "LA",
+   "seat": "State House District 77",
+   "kind": "All-party primary (runoff March 13 if needed)",
+   "was": "Mark Wright (R)"
+  },
+  {
+   "date": "2027-02-06",
+   "state": "LA",
+   "seat": "State House District 94",
+   "kind": "All-party primary (runoff March 13 if needed)",
+   "was": "Stephanie Hilferty (R)"
+  },
+  {
+   "date": "2027-02-06",
+   "state": "LA",
+   "seat": "State House District 99",
+   "kind": "All-party primary (runoff March 13 if needed)",
+   "was": "–"
+  },
+  {
+   "date": "2027-02-06",
+   "state": "LA",
+   "seat": "State House District 103",
+   "kind": "All-party primary (runoff March 13 if needed)",
+   "was": "Mike Bayham (R)"
+  }
+ ],
+ "results": [],
+ "house": [
+  {
+   "date": "2025-04-01",
+   "state": "FL",
+   "seat": "FL-1",
+   "winner": "Jimmy Patronis",
+   "party": "R",
+   "d": 42.26,
+   "r": 56.86,
+   "pres": -37,
+   "why": "Matt Gaetz resigned"
+  },
+  {
+   "date": "2025-04-01",
+   "state": "FL",
+   "seat": "FL-6",
+   "winner": "Randy Fine",
+   "party": "R",
+   "d": 42.69,
+   "r": 56.68,
+   "pres": -30,
+   "why": "Mike Waltz became national security adviser"
+  },
+  {
+   "date": "2025-09-09",
+   "state": "VA",
+   "seat": "VA-11",
+   "winner": "James Walkinshaw",
+   "party": "D",
+   "d": 75.14,
+   "r": 24.67,
+   "pres": 34,
+   "why": "Gerry Connolly died"
+  },
+  {
+   "date": "2025-09-23",
+   "state": "AZ",
+   "seat": "AZ-7",
+   "winner": "Adelita Grijalva",
+   "party": "D",
+   "d": 68.92,
+   "r": 29.42,
+   "pres": 22,
+   "why": "Raúl Grijalva died"
+  },
+  {
+   "date": "2025-12-02",
+   "state": "TN",
+   "seat": "TN-7",
+   "winner": "Matt Van Epps",
+   "party": "R",
+   "d": 45.06,
+   "r": 53.9,
+   "pres": -22,
+   "why": "Mark Green resigned"
+  },
+  {
+   "date": "2026-04-07",
+   "state": "GA",
+   "seat": "GA-14",
+   "winner": "Clay Fuller",
+   "party": "R",
+   "d": 44.1,
+   "r": 55.9,
+   "pres": -37,
+   "why": "Marjorie Taylor Greene resigned",
+   "note": "Runoff"
+  },
+  {
+   "date": "2026-04-16",
+   "state": "NJ",
+   "seat": "NJ-11",
+   "winner": "Analilia Mejia",
+   "party": "D",
+   "d": 60,
+   "r": 39,
+   "pres": 9,
+   "why": "Mikie Sherrill became governor"
+  },
+  {
+   "date": "2026-06-02",
+   "state": "CA",
+   "seat": "CA-1",
+   "winner": "James Gallagher",
+   "party": "R",
+   "d": 35.8,
+   "r": 63.3,
+   "pres": -25,
+   "why": "Doug LaMalfa died",
+   "note": "All-party primary; all Democrats vs. all Republicans"
+  }
+ ],
+ "sameParty": [
+  {
+   "date": "2026-01-31",
+   "seat": "TX-18",
+   "winner": "Christian Menefee"
+  },
+  {
+   "date": "2026-08-18",
+   "seat": "CA-14",
+   "winner": "Aisha Wahab"
+  },
+  {
+   "date": "2026-08-25",
+   "seat": "GA-13",
+   "winner": "Everton Blair Jr."
+  }
+ ],
+ "flips2026": {
+  "count": 9,
+  "toD": 9,
+  "toR": 0,
+  "list": [
+   "Arkansas House 70",
+   "New Hampshire House Carroll 7",
+   "Florida Senate 14",
+   "Florida House 87",
+   "Pennsylvania House 12",
+   "North Dakota House 42",
+   "Texas House 93",
+   "West Virginia Senate 17",
+   "Louisiana House 92"
+  ]
+ },
+ "legisMedian": 10.4,
+ "sources": [
+  {
+   "name": "Ballotpedia: special elections to the 119th Congress",
+   "url": "https://ballotpedia.org/Special_elections_to_the_119th_United_States_Congress_(2025-2026)"
+  },
+  {
+   "name": "Ballotpedia: state legislative special elections, 2026",
+   "url": "https://ballotpedia.org/State_legislative_special_elections,_2026"
+  },
+  {
+   "name": "MultiState: 2026 special elections swing analysis",
+   "url": "https://www.multistate.us/elections/special-elections-2026.html"
+  },
+  {
+   "name": "Magnolia Tribune: results in Mississippi's runoff elections",
+   "url": "https://magnoliatribune.com/2026/12/02/results-in-mississippis-runoff-elections/"
+  },
+  {
+   "name": "Louisiana Secretary of State: election dates",
+   "url": "https://www.sos.la.gov/elections-voting/election-dates"
+  },
+  {
+   "name": "Mississippi Free Press: Senate District 34",
+   "url": "https://www.mississippifreepress.org/mississippi-sen-johnny-dupree-coasts-to-victory-in-district-34-special-election/"
+  },
+  {
+   "name": "Critical Report: Arkansas Senate District 18",
+   "url": "https://criticalreport.substack.com/p/2026-ar-senate-18-special"
+  }
+ ],
+ "noSwing": [
+  {
+   "date": "2026-11-03",
+   "state": "LA",
+   "seat": "State House District 92",
+   "winner": "Gregory Carroll, D",
+   "share": "57.6%",
+   "why": "flipped from Republican to Democratic; we're still looking for how the district voted in 2024"
+  },
+  {
+   "date": "2026-12-01",
+   "state": "MS",
+   "seat": "State House District 70",
+   "winner": "Marcus Cheatham",
+   "share": "51%",
+   "why": "no party labels on the ballot"
+  },
+  {
+   "date": "2026-12-01",
+   "state": "MS",
+   "seat": "State House District 77",
+   "winner": "Melissa Sullivan",
+   "share": "65%",
+   "why": "no party labels on the ballot"
+  },
+  {
+   "date": "2026-12-12",
+   "state": "LA",
+   "seat": "State Senate District 14",
+   "winner": "Cleo Fields, D",
+   "share": "81.7%",
+   "why": "no Republican ran"
+  },
+  {
+   "date": "2026-12-15",
+   "state": "AR",
+   "seat": "State Senate District 18",
+   "winner": "Will Moore, R",
+   "share": "67.5%",
+   "why": "two independents split the opposition vote and the Democrat finished fourth with 2.7%"
+  },
+  {
+   "date": "2026-12-22",
+   "state": "MS",
+   "seat": "State Senate District 34",
+   "winner": "Johnny DuPree",
+   "share": "80.9%",
+   "why": "no party labels on the ballot"
+  }
+ ],
+ "noSwingNote": "These races had no clean Democrat-versus-Republican matchup, or are missing the 2024 vote, so they aren't counted in the swing average."
 }
