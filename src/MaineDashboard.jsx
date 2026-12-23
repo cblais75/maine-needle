@@ -2893,11 +2893,23 @@ function HomeView({ wide, go, briefing }) {
   const cols = (n) => ({ display: "grid", gridTemplateColumns: wide ? `repeat(${n}, minmax(0, 1fr))` : "minmax(0, 1fr)", gap: 14 });
   const title = (t, size = 24) => <h3 style={{ margin: 0, fontFamily: serif, fontSize: size, fontWeight: 600, lineHeight: 1.15 }}>{t}</h3>;
   const sec = { display: "flex", flexDirection: "column", gap: 12 };
+  const raceCard = (r) => (
+    <div key={r.name} style={box}>
+      {title(r.name)}
+      <span style={{ fontSize: 14, fontWeight: 600, color: C.muted }}>{r.when}</span>
+      <p style={small}>{r.status}</p>
+      <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>{r.cands.map(([n, p, w]) => (
+        <li key={n} style={{ fontSize: 15, lineHeight: 1.6 }}><b>{n}</b> <span style={{ fontWeight: 700, color: partyColor(p) }}>({p})</span>{w && <span style={{ color: C.muted }}> {w}</span>}</li>
+      ))}</ul>
+      {r.rating && <span style={{ fontSize: 14, fontWeight: 600 }}>{r.rating}</span>}
+      {more(r.link)}
+    </div>
+  );
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: wide ? 38 : 30 }}>
       <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         <h1 style={{ margin: 0, fontFamily: serif, fontWeight: 600, fontSize: wide ? 46 : 32, letterSpacing: -0.8 }}>2027 elections</h1>
-        <p style={{ ...deckStyle(wide), maxWidth: 900 }}>Three governors, five big-city mayors, two state supreme courts and four legislatures: who's running and when they vote.</p>
+        <p style={{ ...deckStyle(wide), maxWidth: 900 }}>A U.S. Senate seat, a House seat, three governors, five big-city mayors, two state supreme courts and four legislatures: who's running and when they vote.</p>
         <p style={{ margin: 0, fontSize: 13, color: C.muted }}>Updated {g.asOf}</p>
       </section>
       <section style={sec}>
@@ -2911,19 +2923,12 @@ function HomeView({ wide, go, briefing }) {
         ))}</div>
       </section>
       <section style={sec}>
+        <SectionHead title="Congress" size={wide ? 28 : 22} />
+        <div style={cols(2)}>{g.congress.map(raceCard)}</div>
+      </section>
+      <section style={sec}>
         <SectionHead title="Governors" size={wide ? 28 : 22} />
-        <div style={cols(3)}>{g.governors.map((r) => (
-          <div key={r.name} style={box}>
-            {title(r.name)}
-            <span style={{ fontSize: 14, fontWeight: 600, color: C.muted }}>{r.when}</span>
-            <p style={small}>{r.status}</p>
-            <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>{r.cands.map(([n, p, w]) => (
-              <li key={n} style={{ fontSize: 15, lineHeight: 1.6 }}><b>{n}</b> <span style={{ fontWeight: 700, color: partyColor(p) }}>({p})</span>{w && <span style={{ color: C.muted }}> {w}</span>}</li>
-            ))}</ul>
-            <span style={{ fontSize: 14, fontWeight: 600 }}>{r.rating}</span>
-            {more(r.link)}
-          </div>
-        ))}</div>
+        <div style={cols(3)}>{g.governors.map(raceCard)}</div>
         <p style={{ margin: 0, fontSize: 13, color: C.muted }}>Lists show the main candidates so far, by party and then name. Ratings are from the Cook Political Report, Dec. 10.</p>
       </section>
       <section style={sec}>

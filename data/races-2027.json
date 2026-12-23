@@ -53,6 +53,11 @@
    "what": "Primaries"
   },
   {
+   "date": "2027-08-10",
+   "race": "Minnesota U.S. Senate",
+   "what": "Primaries"
+  },
+  {
    "date": "2027-08-31",
    "race": "Mississippi governor and legislature",
    "what": "Primary runoffs, if needed"
@@ -61,6 +66,11 @@
    "date": "2027-10-09",
    "race": "Louisiana governor",
    "what": "All-party primary"
+  },
+  {
+   "date": "2027-11-02",
+   "race": "Minnesota U.S. Senate",
+   "what": "Special election"
   },
   {
    "date": "2027-11-02",
@@ -86,6 +96,60 @@
    "date": "2027-11-20",
    "race": "Louisiana governor",
    "what": "Runoff, if needed"
+  }
+ ],
+ "congress": [
+  {
+   "name": "Minnesota: U.S. Senate",
+   "when": "Nov. 2 · Primaries Aug. 10",
+   "status": "Special election for the last three years of Amy Klobuchar's term. She becomes governor Jan. 4 and will appoint Rep. Kelly Morrison to the seat until voters choose. No major Republican candidate has announced yet.",
+   "cands": [
+    [
+     "Kelly Morrison",
+     "D",
+     "U.S. representative"
+    ]
+   ],
+   "link": {
+    "label": "Klobuchar picks Morrison",
+    "url": "https://www.cbsnews.com/minnesota/news/gov-elect-amy-klobuchar-to-appoint-rep-kelly-morrison-to-senate/"
+   }
+  },
+  {
+   "name": "Minnesota: 3rd House District",
+   "when": "Expected late May or June · Date not set",
+   "status": "Special election for the seat Morrison is leaving. She won it by 28 points in November. The primary comes 11 weeks before the election.",
+   "cands": [
+    [
+     "Heather Edelson",
+     "D",
+     "Hennepin County commissioner"
+    ],
+    [
+     "Alex Falconer",
+     "D",
+     "state representative"
+    ],
+    [
+     "Melisa López Franzen",
+     "D",
+     "former state Senate leader"
+    ],
+    [
+     "Huldah Momanyi Hiltsley",
+     "D",
+     "state representative"
+    ],
+    [
+     "Tyler Bass",
+     "R",
+     "2026 nominee"
+    ]
+   ],
+   "link": {
+    "label": "Who's running",
+    "url": "https://www.fox9.com/news/whos-running-rep-kelly-morrison-cd-3-special-election"
+   }
   }
  ],
  "governors": [
